@@ -5,8 +5,8 @@ These are working notes and scraps of documentation that are very subject to cha
  * created.before
  * created.after
 * temporal
-* temporal.before
-* temporal.after
+ * temporal.before
+ * temporal.after
 * type
 * format
 * language
