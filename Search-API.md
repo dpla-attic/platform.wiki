@@ -1,11 +1,13 @@
 The Search API provides read-only access to metadata records in the DPLA repository.
 
-## The Basics
+# The Basics
 
 * There are two types of records : items and collections.
 * All results are returned as [JSON-LD](http://json-ld.org/).
 
-## A basic query 
+# Sample Queries
+
+## A basic search 
 
 All items that contain "fruit" in any field:
 
@@ -30,4 +32,11 @@ Items about something after 1980:
 Items about something in November of 1963
 
 <http://camp.dpla.berkman.temphost.net:9031/api/v1/items?temporal.after=1963-11-01&temporal.before=1963-11-30>
+
+## Facets
+
+TBD
  
+# Responses
+
+
