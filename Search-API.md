@@ -7,6 +7,12 @@ The Search API provides read-only access to metadata records in the DPLA reposit
 
 ## A basic query 
 
-All items that contains "oyster" in any field
+All items that contain "oyster" in any field:
 
 <http://camp.dpla.berkman.temphost.net:9031/api/v1/items?q=oyster>
+
+## Search a specific field 
+
+All items that contain "oyster" in the title:
+
+<http://camp.dpla.berkman.temphost.net:9031/api/v1/items?title=oyster>
