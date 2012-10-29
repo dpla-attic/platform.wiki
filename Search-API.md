@@ -38,6 +38,10 @@ Items about something in November of 1963
 
 <http://camp.dpla.berkman.temphost.net:9031/api/v1/items?temporal.after=1963-11-01&temporal.before=1963-11-30>
 
+Items created in November of 2010
+
+<http://camp.dpla.berkman.temphost.net:9031/api/v1/items?created.after=2010&created.before=2010>
+
 ## Facets
 
 TBD
