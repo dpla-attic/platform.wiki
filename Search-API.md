@@ -46,6 +46,23 @@ Items created in November of 2010
 
 TBD
  
-# Responses
+# Response Format
+
+## The Basics
+
+* The response is in JSON-LD format
+* The following fields may be populated. 
+** title
+** description
+** creator
+** type
+** publisher
+** format
+** rights
+** contributor
+** created 
+** spatial
+** temporal
+
 
 
