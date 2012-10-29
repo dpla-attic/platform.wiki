@@ -19,7 +19,15 @@ All items that contain "fruit" in the title:
 
 ## Search a date field
 
-Items before 1900:
+Items about something before 1900:
 
 <http://camp.dpla.berkman.temphost.net:9031/api/v1/items?temporal.before=1900>
+ 
+Items about something after 1980:
+
+<http://camp.dpla.berkman.temphost.net:9031/api/v1/items?temporal.after=1980>
+ 
+Items about something in November of 1963
+
+<http://camp.dpla.berkman.temphost.net:9031/api/v1/items?temporal.after=1963-11-01&temporal.before=1963-11-30>
  
