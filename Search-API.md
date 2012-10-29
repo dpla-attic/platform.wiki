@@ -50,19 +50,119 @@ TBD
 
 ## The Basics
 
-* The response is in JSON-LD format
-* The following fields may be populated. 
-** title
-** description
-** creator
-** type
-** publisher
-** format
-** rights
-** contributor
-** created 
-** spatial
-** temporal
+The response is in JSON-LD format. The following fields may be populated:
 
+* title
+* description
+* creator
+* type
+* publisher
+* format
+* rights
+* contributor
+* created 
+* spatial
+* temporal
 
+## Sample Record
+
+    {
+      "@id": "http://dp.la/repository/items/A_UNIQUE_DPLA_ID",
+      "dplaContributor": {
+        "@id": "http://dp.la/repository/contributor/A_UNIQUE_DPLA_ID",
+        "name": "South Carolina Digital Library"
+      },
+      "title": ["A.A. Neves to W.P. & J.P. Neves", "Neves family letter 3"],
+      "creator": "Neves, Alsey Albert",
+      "type": "Text",
+      "publisher": ["Private collection; images created by Greenville County Library System", "Clemson University Libraries"],
+      "format": ["image/jpeg", "Manuscripts"],
+      "description": "Manuscript letter signed A.A. Neves and addressed to W.P. and J.P. Neves ('Dear sons').  Dated September 5th, 1861.  In it, he describes events in Mush Creek, including farm and military activities and the death of an uncle.",
+      "rights": "This item is free from copyright and may be reproduced without prior consent.",
+      "contributor": "Original letter from the private collection of a Neves family descendant, who plans to donate it to the South Caroliniana Library of USC.",
+      "source": "SCHEMA TO BE REVISITED",
+      "created": {
+        "start" : "2012-08-13",
+        "end" : "2012-08-13"
+      },
+      "temporal": [{
+        "start" : "1861-09-05",
+        "end" : "1861-09-05"
+      }, {
+        "start" : "2012-03-19",
+        "end" : "2012-03-19"
+      }],
+      "spatial": [{
+        "name": "Greenville County (S.C.)",
+        "coordinates": "34.8833,-82.3667",
+        "state": "South Carolina",
+        "iso3166-2": "US-SC"
+      }, {
+        "name": "Upstate"
+      }],
+      "subject": [{
+        "@id": "http://lccn.loc.gov/sh85140205",
+        "@type": "LCSH",
+        "name": "United States -- History -- Civil War, 1861-1865"
+      }, {
+        "@id": "http://lccn.loc.gov/n80001144",
+        "@type": "LCSH",
+        "name": "Confederate States of America. Army"
+
+      }, {
+        "name": "Neves family"
+      }, {
+        "@id": "http://lccn.loc.gov/n80107304",
+        "@type": "LCSH",
+        "name": "Greenville County (S.C.)"
+      }],
+      "language": {
+        "name": "English",
+        "iso639": "eng"
+      },
+      "isPartOf": {
+        "@id": "http://dp.la/repository/collections/A_UNIQUE_DPLA_ID",
+        "name": "Civil War-Era Letters of the Neves Family of Greenville County"
+      },
+      "dplaSourceRecord": {
+        "publisher": ["Private collection; images created by Greenville County Library System", "Clemson University Libraries"],
+        "handle": ["gcls_nvlt_03", "http://repository.clemson.edu/u?/nev,10"],
+        "description": "Manuscript letter signed A.A. Neves and addressed to W.P. and J.P. Neves ('Dear sons').  Dated September 5th, 1861.  In it, he describes events in Mush Creek, including farm and military activities and the death of an uncle.",
+        "language": "English",
+        "rights": "This item is free from copyright and may be reproduced without prior consent.",
+        "format": ["image/jpeg", "Manuscripts"],
+        "creator": "Neves, Alsey Albert",
+        "label": ["A.A. Neves to W.P. & J.P. Neves", "Neves family letter 3"],
+        "source": "Original letter from the private collection of a Neves family descendant, who plans to donate it to the South Caroliniana Library of USC.",
+        "datestamp": "2012-08-13",
+        "relation": "Neves Family Letters",
+        "coverage": ["Greenville County (S.C.)", "Upstate"],
+        "date": ["1861-09-05", "2012-03-19"],
+        "title": ["A.A. Neves to W.P. & J.P. Neves", "Neves family letter 3"],
+        "type": "Text",
+        "id": "oai:repository.clemson.edu:nev/10",
+        "subject": "United States -- History -- Civil War, 1861-1865; Confederate States of America. Army; Neves family; Greenville County (S.C.)"
+      },
+      "@context": {
+        "@vocab": "http://purl.org/dc/terms/",
+        "dpla": "http://dp.la/terms/",
+        "name": "xsd:string",
+        "dplaContributor": "dpla:contributor",
+        "dplaSourceRecord": "dpla:sourceRecord",
+        "coordinates": "dpla:coordinates",
+        "state": "dpla:state",                             
+        "start" : {
+          "@id" : "dpla:start",
+          "@type": "xsd:date"
+        },
+        "end" : {
+          "@id" : "dpla:end",
+          "@type": "xsd:date"
+        },
+        "iso3166-2": "dpla:iso3166-2",
+        "iso639": "dpla:iso639",
+        "LCSH": "http://id.loc.gov/authorities/subjects"
+      }
+
+    }
 
