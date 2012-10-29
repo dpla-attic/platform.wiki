@@ -19,7 +19,12 @@ All items that contain "fruit" in the title:
 
 <http://camp.dpla.berkman.temphost.net:9031/api/v1/items?title=fruit>
 
-## Search a date field
+## Search by date
+
+There are two date fields
+
+* temporal - A date or date range corresponding to what the metadata record is about. For example, a journal entry from May 1, 1863, or a photograph taken sometime between 1920 and 1925.
+* created - The date that the object was created. (This might be the original physical object or the date that it was digitized).
 
 Items about something before 1900:
 
