@@ -42,6 +42,10 @@ Items created in November of 2010
 
 <http://camp.dpla.berkman.temphost.net:9031/api/v1/items?created.after=2010&created.before=2010>
 
+## Search by location
+
+TBD
+
 ## Facets
 
 TBD
