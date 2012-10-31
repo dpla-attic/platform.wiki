@@ -54,7 +54,7 @@ TBD
 
 ## The Basics
 
-The response is in JSON-LD format. The following fields may be populated:
+The response is in [JSON-LD](http://json-ld.org/) format. The following fields may be populated:
 
 * title
 * description
