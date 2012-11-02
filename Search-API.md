@@ -71,9 +71,9 @@ The response is in [JSON-LD](http://json-ld.org/) format. The following fields m
 ## Sample Record
 
     {
-      "@id": "http://dp.la/repository/items/A_UNIQUE_DPLA_ID",
+      "@id": "http://dp.la/api/items/4ffda58b-ca22-48de-84b9-2564bea8955c",
       "dplaContributor": {
-        "@id": "http://dp.la/repository/contributor/A_UNIQUE_DPLA_ID",
+        "@id": "http://dp.la/api/contributor/bb0c4987-eca5-4eca-bdf6-46977585f68b",
         "name": "South Carolina Digital Library"
       },
       "title": ["A.A. Neves to W.P. & J.P. Neves", "Neves family letter 3"],
@@ -84,7 +84,7 @@ The response is in [JSON-LD](http://json-ld.org/) format. The following fields m
       "description": "Manuscript letter signed A.A. Neves and addressed to W.P. and J.P. Neves ('Dear sons').  Dated September 5th, 1861.  In it, he describes events in Mush Creek, including farm and military activities and the death of an uncle.",
       "rights": "This item is free from copyright and may be reproduced without prior consent.",
       "contributor": "Original letter from the private collection of a Neves family descendant, who plans to donate it to the South Caroliniana Library of USC.",
-      "source": "SCHEMA TO BE REVISITED",
+      "source": "http://repository.clemson.edu/u?/nev,10",
       "created": {
         "start" : "2012-08-13",
         "end" : "2012-08-13"
@@ -125,7 +125,7 @@ The response is in [JSON-LD](http://json-ld.org/) format. The following fields m
         "iso639": "eng"
       },
       "isPartOf": {
-        "@id": "http://dp.la/repository/collections/A_UNIQUE_DPLA_ID",
+        "@id": "http://dp.la/api/collections/1e983df2-bb22-48a0-8deb-e13b7ae7e6c7",
         "name": "Civil War-Era Letters of the Neves Family of Greenville County"
       },
       "dplaSourceRecord": {
