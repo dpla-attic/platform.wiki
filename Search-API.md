@@ -67,6 +67,7 @@ The response is in [JSON-LD](http://json-ld.org/) format. The following fields m
 * created 
 * spatial
 * temporal
+* source
 
 ## Sample Record
 
