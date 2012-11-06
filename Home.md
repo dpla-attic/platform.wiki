@@ -52,6 +52,8 @@ The location of the item the metadata record is about is maintained in the 'spat
                                                                            
 ### Items in the city of Cambridge 
 
+_Note: identifying and tagging the state is not yet implemented_
+
 <http://camp.dpla.berkman.temphost.net:9046/api/v1/items?spatial.city=Cambridge>
 
 ### Items in the state of Massachusetts
