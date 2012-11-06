@@ -62,6 +62,13 @@ _Note: identifying and tagging the state is not yet implemented for all records_
 
 <http://camp.dpla.berkman.temphost.net:9046/api/v1/items?spatial.iso3166-2=US-MA> (using ISO3166-2)
 
+### Items near a location
+
+<http://camp.dpla.berkman.temphost.net:9046/api/v1/items?items?spatial.coordinates=42.3,-71> (within 50 miles, the default)
+
+<http://camp.dpla.berkman.temphost.net:9046/api/v1/items?items?spatial.coordinates=42.3,-71&spatial.distance=100mi> (within 100 miles)
+
+
 
 ## Facets
 
