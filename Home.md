@@ -8,11 +8,11 @@ The Search API provides read-only access to metadata records in the DPLA reposit
 
 # Sample Queries
 
-## Retrieve an item by ID (NOT YET WORKING ON THIS ENVIRONMENT)
+## Retrieve an item by ID
 
 <http://camp.dpla.berkman.temphost.net:9046/api/v1/items/2>
 
-## Retrieve multiple items by ID  (NOT YET WORKING ON THIS ENVIRONMENT)
+## Retrieve multiple items by ID
 
 <http://camp.dpla.berkman.temphost.net:9046/api/v1/items/2,3>
 
