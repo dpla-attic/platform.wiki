@@ -19,6 +19,20 @@ All items that contain "fruit" in the title:
 
 <http://camp.dpla.berkman.temphost.net:9046/api/v1/items?title=fruit>
 
+Fields available for text search are:
+
+* title
+* description
+* dplaContributor
+* creator
+* type
+* publisher
+* format
+* rights
+* contributor
+* spatial
+
+
 ## Search by date
 
 There are two date fields
