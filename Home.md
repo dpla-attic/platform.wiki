@@ -10,23 +10,23 @@ The Search API provides read-only access to metadata records in the DPLA reposit
 
 ## Retrieve an item by ID
 
-<http://camp.dpla.berkman.temphost.net:9046/api/v1/items/2>
+<http://api.dp.la/v1/items/2>
 
 ## Retrieve multiple items by ID
 
-<http://camp.dpla.berkman.temphost.net:9046/api/v1/items/2,3>
+<http://api.dp.la/v1/items/2,3>
 
 ## A basic search 
 
 ### All items that contain "fruit" in any field:
 
-<http://camp.dpla.berkman.temphost.net:9046/api/v1/items?q=fruit>
+<http://api.dp.la/v1/items?q=fruit>
 
 ## Search a specific field 
 
 ### All items that contain "fruit" in the title:
 
-<http://camp.dpla.berkman.temphost.net:9046/api/v1/items?title=fruit>
+<http://api.dp.la/v1/items?title=fruit>
 
 Fields available for text search are:
 
@@ -50,19 +50,19 @@ There are two date fields
 
 ### Items about something before 1900:
 
-<http://camp.dpla.berkman.temphost.net:9046/api/v1/items?temporal.before=1900>
+<http://api.dp.la/v1/items?temporal.before=1900>
  
 ### Items about something after 1980:
 
-<http://camp.dpla.berkman.temphost.net:9046/api/v1/items?temporal.after=1980>
+<http://api.dp.la/v1/items?temporal.after=1980>
  
 ### Items about something in November of 1963
 
-<http://camp.dpla.berkman.temphost.net:9046/api/v1/items?temporal.after=1963-11-01&temporal.before=1963-11-30>
+<http://api.dp.la/v1/items?temporal.after=1963-11-01&temporal.before=1963-11-30>
 
 ### Items created in November of 2010
 
-<http://camp.dpla.berkman.temphost.net:9046/api/v1/items?created.after=2010&created.before=2010>
+<http://api.dp.la/v1/items?created.after=2010&created.before=2010>
 
 ## Search by location
 
@@ -70,27 +70,27 @@ The location of the item the metadata record is about is maintained in the 'spat
 
 ### Items where the string "Cambridge" is part of the location
 
-<http://camp.dpla.berkman.temphost.net:9046/api/v1/items?spatial=Cambridge>
+<http://api.dp.la/v1/items?spatial=Cambridge>
                                                                            
 ### Items in the city of Cambridge 
 
 _Note: identifying and tagging the state is not yet implemented_
 
-<http://camp.dpla.berkman.temphost.net:9046/api/v1/items?spatial.city=Cambridge>
+<http://api.dp.la/v1/items?spatial.city=Cambridge>
 
 ### Items in the state of Massachusetts
 
 _Note: identifying and tagging the state is not yet implemented for all records_
 
-<http://camp.dpla.berkman.temphost.net:9046/api/v1/items?spatial.state=Massachusetts> (using the full name)
+<http://api.dp.la/v1/items?spatial.state=Massachusetts> (using the full name)
 
-<http://camp.dpla.berkman.temphost.net:9046/api/v1/items?spatial.iso3166-2=US-MA> (using ISO3166-2)
+<http://api.dp.la/v1/items?spatial.iso3166-2=US-MA> (using ISO3166-2)
 
 ### Items near a location
 
-<http://camp.dpla.berkman.temphost.net:9046/api/v1/items?items?spatial.coordinates=42.3,-71> (within 50 miles, the default)
+<http://api.dp.la/v1/items?items?spatial.coordinates=42.3,-71> (within 50 miles, the default)
 
-<http://camp.dpla.berkman.temphost.net:9046/api/v1/items?items?spatial.coordinates=42.3,-71&spatial.distance=100mi> (within 100 miles)
+<http://api.dp.la/v1/items?items?spatial.coordinates=42.3,-71&spatial.distance=100mi> (within 100 miles)
 
 
 
