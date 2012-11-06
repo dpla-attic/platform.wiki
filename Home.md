@@ -11,13 +11,13 @@ The Search API provides read-only access to metadata records in the DPLA reposit
 
 All items that contain "fruit" in any field:
 
-<http://camp.dpla.berkman.temphost.net:9031/api/v1/items?q=fruit>
+<http://camp.dpla.berkman.temphost.net:9046/api/v1/items?q=fruit>
 
 ### Search a specific field 
 
 All items that contain "fruit" in the title:
 
-<http://camp.dpla.berkman.temphost.net:9031/api/v1/items?title=fruit>
+<http://camp.dpla.berkman.temphost.net:9046/api/v1/items?title=fruit>
 
 ### Search by date
 
@@ -28,23 +28,30 @@ There are two date fields
 
 Items about something before 1900:
 
-<http://camp.dpla.berkman.temphost.net:9031/api/v1/items?temporal.before=1900>
+<http://camp.dpla.berkman.temphost.net:9046/api/v1/items?temporal.before=1900>
  
 Items about something after 1980:
 
-<http://camp.dpla.berkman.temphost.net:9031/api/v1/items?temporal.after=1980>
+<http://camp.dpla.berkman.temphost.net:9046/api/v1/items?temporal.after=1980>
  
 Items about something in November of 1963
 
-<http://camp.dpla.berkman.temphost.net:9031/api/v1/items?temporal.after=1963-11-01&temporal.before=1963-11-30>
+<http://camp.dpla.berkman.temphost.net:9046/api/v1/items?temporal.after=1963-11-01&temporal.before=1963-11-30>
 
 Items created in November of 2010
 
-<http://camp.dpla.berkman.temphost.net:9031/api/v1/items?created.after=2010&created.before=2010>
+<http://camp.dpla.berkman.temphost.net:9046/api/v1/items?created.after=2010&created.before=2010>
 
 ### Search by location
 
-TBD
+The location of the item the metadata record is about is maintained in the 'spatial' field
+
+#### Items in Cambridge
+
+<http://camp.dpla.berkman.temphost.net:9046/api/v1/items?spatial=Cambridge>
+                                                                           
+You 
+
 
 ### Facets
 
@@ -68,6 +75,10 @@ The response is in [JSON-LD](http://json-ld.org/) format. The following fields m
 * spatial
 * temporal
 * source
+            
+### JSONP
+
+
 
 ### Sample Record
 
