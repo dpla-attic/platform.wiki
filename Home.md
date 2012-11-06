@@ -57,7 +57,9 @@ The location of the item the metadata record is about is maintained in the 'spat
 ### Items in the state of Massachusetts
 
 _Note: identifying and tagging the state is not yet implemented for all records_
+
 <http://camp.dpla.berkman.temphost.net:9046/api/v1/items?spatial.state=Massachusetts> (using the full name)
+
 <http://camp.dpla.berkman.temphost.net:9046/api/v1/items?spatial.iso3166-2=US-MA> (using ISO3166-2)
 
 
