@@ -1,25 +1,25 @@
 The Search API provides read-only access to metadata records in the DPLA repository.
 
-## The Basics
+# The Basics
 
 * There are two types of records : items and collections.
 * All results are returned as [JSON-LD](http://json-ld.org/).
 
-## Sample Queries
+# Sample Queries
 
-### A basic search 
+## A basic search 
 
 All items that contain "fruit" in any field:
 
 <http://camp.dpla.berkman.temphost.net:9046/api/v1/items?q=fruit>
 
-### Search a specific field 
+## Search a specific field 
 
 All items that contain "fruit" in the title:
 
 <http://camp.dpla.berkman.temphost.net:9046/api/v1/items?title=fruit>
 
-### Search by date
+## Search by date
 
 There are two date fields
 
@@ -42,24 +42,24 @@ Items created in November of 2010
 
 <http://camp.dpla.berkman.temphost.net:9046/api/v1/items?created.after=2010&created.before=2010>
 
-### Search by location
+## Search by location
 
 The location of the item the metadata record is about is maintained in the 'spatial' field
 
-#### Items in Cambridge
+### Items in Cambridge
 
 <http://camp.dpla.berkman.temphost.net:9046/api/v1/items?spatial=Cambridge>
                                                                            
 You 
 
 
-### Facets
+## Facets
 
 TBD
  
-## Response Format
+# Response Format
 
-### The Basics
+## The Basics
 
 The response is in [JSON-LD](http://json-ld.org/) format. The following fields may be populated:
 
