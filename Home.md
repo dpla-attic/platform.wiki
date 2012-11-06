@@ -13,13 +13,13 @@ All items that contain "fruit" in any field:
 
 <http://camp.dpla.berkman.temphost.net:9031/api/v1/items?q=fruit>
 
-## Search a specific field 
+### Search a specific field 
 
 All items that contain "fruit" in the title:
 
 <http://camp.dpla.berkman.temphost.net:9031/api/v1/items?title=fruit>
 
-## Search by date
+### Search by date
 
 There are two date fields
 
@@ -42,17 +42,17 @@ Items created in November of 2010
 
 <http://camp.dpla.berkman.temphost.net:9031/api/v1/items?created.after=2010&created.before=2010>
 
-## Search by location
+### Search by location
 
 TBD
 
-## Facets
+### Facets
 
 TBD
  
-# Response Format
+## Response Format
 
-## The Basics
+### The Basics
 
 The response is in [JSON-LD](http://json-ld.org/) format. The following fields may be populated:
 
@@ -69,7 +69,7 @@ The response is in [JSON-LD](http://json-ld.org/) format. The following fields m
 * temporal
 * source
 
-## Sample Record
+### Sample Record
 
     {
       "@id": "http://dp.la/api/items/4ffda58b-ca22-48de-84b9-2564bea8955c",
