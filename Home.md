@@ -2,8 +2,9 @@ The Search API provides read-only access to metadata records in the DPLA reposit
 
 # The Basics
 
-* There are two types of records : items and collections.
+* You can run queries to retrieve items from the metadata repository
 * All results are returned as [JSON-LD](http://json-ld.org/).
+
 
 # Sample Queries
 
