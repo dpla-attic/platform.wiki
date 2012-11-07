@@ -97,9 +97,11 @@ _Note: There's no limit on this (yet), so please be nice_
 ### Retrieve even more results
 <http://api.dp.la/v1/items?spatial.coordinates=42.3,-71&page_size=25&page=2>
 
-### Sort by creation date
-<http://api.dp.la/v1/items?spatial.coordinates=42.3,-71&page_size=25&page=2>
+### Sort by creation date ascending
+<http://api.dp.la/v1/items?q=fruit&sort_by=created&sort_order=asc>
 
+### Sort by creation date descending
+<http://api.dp.la/v1/items?q=fruit&sort_by=created&sort_order=desc>
 
 ## Facets
 
