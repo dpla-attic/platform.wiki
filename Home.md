@@ -130,6 +130,7 @@ The response is in [JSON-LD](http://json-ld.org/) format. The following fields m
 ### JSONP
 
 Add a 'callback' parameter to receive the results wrapped in a function
+
 <http://api.dp.la/v1/items?title=fruit&callback=myfunc>
 
 
