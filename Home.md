@@ -167,7 +167,6 @@ Add a 'callback' parameter to receive the results wrapped in a function
         "name": "United States -- History -- Civil War, 1861-1865"
       }, {
         "name": "Confederate States of America. Army"
-
       }, {
         "name": "Neves family"
       }, {
