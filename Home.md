@@ -43,10 +43,7 @@ Fields available for text search are:
 
 ## Search by date
 
-There are two date fields
-
 * temporal - A date or date range corresponding to what the metadata record is about. For example, a journal entry from May 1, 1863, or a photograph taken sometime between 1920 and 1925.
-* created - The date that the object was created. (This might be the original physical object or the date that it was digitized).
 
 ### Items about something before 1900:
 
@@ -59,10 +56,6 @@ There are two date fields
 ### Items about something in November of 1963
 
 <http://api.dp.la/v1/items?temporal.after=1963-11-01&temporal.before=1963-11-30>
-
-### Items created in November of 2010
-
-<http://api.dp.la/v1/items?created.after=2010&created.before=2010>
 
 ## Search by location
 
