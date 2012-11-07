@@ -81,21 +81,25 @@ _Note: identifying and tagging the state is not yet implemented for all records_
 
 ### Items near a location
 
-<http://api.dp.la/v1/items?items?spatial.coordinates=42.3,-71> (within 50 miles, the default)
+<http://api.dp.la/v1/items?spatial.coordinates=42.3,-71> (within 50 miles, the default)
 
-<http://api.dp.la/v1/items?items?spatial.coordinates=42.3,-71&spatial.distance=100mi> (within 100 miles)
+<http://api.dp.la/v1/items?spatial.coordinates=42.3,-71&spatial.distance=100mi> (within 100 miles)
 
 ## Sorting and paging
 
 The default page size is 10 records. 
 
 ### Retrieve more records in a single request
-<http://api.dp.la/v1/items?items?spatial.coordinates=42.3,-71&page_size=25>
+<http://api.dp.la/v1/items?spatial.coordinates=42.3,-71&page_size=25>
 
 _Note: There's no limit on this (yet), so please be nice_
 
 ### Retrieve even more results
-<http://api.dp.la/v1/items?items?spatial.coordinates=42.3,-71&page_size=25&page=2>
+<http://api.dp.la/v1/items?spatial.coordinates=42.3,-71&page_size=25&page=2>
+
+### Sort by creation date
+<http://api.dp.la/v1/items?spatial.coordinates=42.3,-71&page_size=25&page=2>
+
 
 ## Facets
 
