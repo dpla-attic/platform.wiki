@@ -164,25 +164,15 @@ Add a 'callback' parameter to receive the results wrapped in a function
         "name": "Upstate"
       }],
       "subject": [{
-        "@id": "http://lccn.loc.gov/sh85140205",
-        "@type": "LCSH",
         "name": "United States -- History -- Civil War, 1861-1865"
       }, {
-        "@id": "http://lccn.loc.gov/n80001144",
-        "@type": "LCSH",
         "name": "Confederate States of America. Army"
 
       }, {
         "name": "Neves family"
       }, {
-        "@id": "http://lccn.loc.gov/n80107304",
-        "@type": "LCSH",
         "name": "Greenville County (S.C.)"
       }],
-      "language": {
-        "name": "English",
-        "iso639": "eng"
-      },
       "isPartOf": {
         "@id": "http://dp.la/api/collections/1e983df2-bb22-48a0-8deb-e13b7ae7e6c7",
         "name": "Civil War-Era Letters of the Neves Family of Greenville County"
