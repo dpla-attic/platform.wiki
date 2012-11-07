@@ -92,7 +92,15 @@ _Note: identifying and tagging the state is not yet implemented for all records_
 
 <http://api.dp.la/v1/items?items?spatial.coordinates=42.3,-71&spatial.distance=100mi> (within 100 miles)
 
+## Sorting and paging
 
+The default page size is 10 records. 
+
+### Retrieve more records in a single request
+<http://api.dp.la/v1/items?items?spatial.coordinates=42.3,-71&page_size=25>
+
+### Retrieve more results
+<http://api.dp.la/v1/items?items?spatial.coordinates=42.3,-71&page_size=25&page=2>
 
 ## Facets
 
