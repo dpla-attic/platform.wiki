@@ -219,15 +219,16 @@ Add a 'callback' parameter to receive the results wrapped in a function
 
 ### A list of records
 
-{
-  "count" : "23423",
-  "page" : "1",
-  "page_size" : "10",
-  "docs" : [
-    { .... },
-    { .... }.
-    ....
-    { .... }
-   ]
-}
+
+    {
+      "count" : "23423",
+      "page" : "1",
+      "page_size" : "10",
+      "docs" : [
+        { .... },
+        { .... }.
+        ....
+        { .... }
+       ]
+    }
 
