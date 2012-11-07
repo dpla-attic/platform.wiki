@@ -99,7 +99,9 @@ The default page size is 10 records.
 ### Retrieve more records in a single request
 <http://api.dp.la/v1/items?items?spatial.coordinates=42.3,-71&page_size=25>
 
-### Retrieve more results
+_Note: There's no limit on this (yet), so please be nice_
+
+### Retrieve even more results
 <http://api.dp.la/v1/items?items?spatial.coordinates=42.3,-71&page_size=25&page=2>
 
 ## Facets
@@ -127,6 +129,8 @@ The response is in [JSON-LD](http://json-ld.org/) format. The following fields m
             
 ### JSONP
 
+Add a 'callback' parameter to receive the results wrapped in a function
+<http://api.dp.la/v1/items?title=fruit&callback=myfunc>
 
 
 ### Sample Record
