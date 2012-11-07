@@ -215,5 +215,19 @@ Add a 'callback' parameter to receive the results wrapped in a function
         "iso639": "dpla:iso639",
         "LCSH": "http://id.loc.gov/authorities/subjects"
       }
-
     }
+
+### A list of records
+
+{
+  "count" : "23423",
+  "page" : "1",
+  "page_size" : "10",
+  "docs" : [
+    { .... },
+    { .... }.
+    ....
+    { .... }
+   ]
+}
+
