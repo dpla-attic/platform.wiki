@@ -8,14 +8,6 @@ The Search API provides read-only access to metadata records in the DPLA reposit
 
 # Sample Queries
 
-## Retrieve an item by ID
-
-<http://api.dp.la/v1/items/a4e2346032cae75b0832abe064c14bcb>
-
-## Retrieve multiple items by ID
-
-<http://api.dp.la/v1/items/a4e2346032cae75b0832abe0644e9b26,a4e2346032cae75b0832abe064c14bcb>
-
 ## A basic search 
 
 ### All items that contain "fruit" in any field:
@@ -103,9 +95,22 @@ _Note: There's no limit on this (yet), so please be nice_
 ### Sort by creation date descending
 <http://api.dp.la/v1/items?q=fruit&sort_by=created&sort_order=desc>
 
+## Get individual items
+
+_Note: At the moment, records from the repository will have both an `_id` field and an `@id` field. The `_id` field is used to retrieve individual items. The `@id` field is a (not-yet functioning) URI. (This is confusing, and will be fixed)_
+
+### Retrieve an item by ID
+
+<http://api.dp.la/v1/items/a4e2346032cae75b0832abe064c14bcb>
+
+### Retrieve multiple items by ID
+
+<http://api.dp.la/v1/items/a4e2346032cae75b0832abe0644e9b26,a4e2346032cae75b0832abe064c14bcb>
+
+
 ## Facets
 
-TBD
+_Not yet implemented_
  
 # Response Format
 
