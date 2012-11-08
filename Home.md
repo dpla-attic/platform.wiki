@@ -228,8 +228,8 @@ Add a 'callback' parameter to receive the results wrapped in a function
 
     {
       "count" : "23423",
-      "page" : "1",
-      "page_size" : "10",
+      "start" : "0",
+      "limit" : "10",
       "docs" : [
         { .... },
         { .... }.
