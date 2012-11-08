@@ -10,11 +10,11 @@ The Search API provides read-only access to metadata records in the DPLA reposit
 
 ## Retrieve an item by ID
 
-<http://api.dp.la/v1/items/2>
+<http://api.dp.la/v1/items/a4e2346032cae75b0832abe064c14bcb >
 
 ## Retrieve multiple items by ID
 
-<http://api.dp.la/v1/items/2,3>
+<http://api.dp.la/v1/items/a4e2346032cae75b0832abe0644e9b26,a4e2346032cae75b0832abe064c14bcb>
 
 ## A basic search 
 
