@@ -2,7 +2,7 @@ The Search API provides read-only access to metadata records in the DPLA reposit
 
 # The Basics
 
-* You can run queries to retrieve items from the metadata repository
+* You can run queries to search for items from the metadata repository
 * All results are returned as [JSON-LD](http://json-ld.org/).
 
 
@@ -73,7 +73,7 @@ _Note: identifying and tagging the state is not yet implemented for all records_
 
 ### Items near a location
 
-<http://api.dp.la/v1/items?spatial.coordinates=42.3,-71> (within 50 miles, the default)
+<http://api.dp.la/v1/items?spatial.coordinates=42.3,-71> (within 20 miles, the default)
 
 <http://api.dp.la/v1/items?spatial.coordinates=42.3,-71&spatial.distance=100mi> (within 100 miles)
 
@@ -105,8 +105,7 @@ _Note: At the moment, records from the repository will have both an `_id` field 
 
 ### Retrieve multiple items by ID
 
-<http://api.dp.la/v1/items/a4e2346032cae75b0832abe0644e9b26,a4e2346032cae75b0832abe064c14bcb>
-
+<http://api.dp.la/v1/items/a4e2346032cae75b0832abe0644e9b26,a4e2346032cae75b0832abe064c14bcb> (comma separated IDs)
 
 ## Facets
 
