@@ -24,6 +24,7 @@ Fields available for text search are:
 
 * title
 * description
+* subject
 * dplaContributor
 * creator
 * type
@@ -32,6 +33,7 @@ Fields available for text search are:
 * rights
 * contributor
 * spatial
+* isPartOf
 
 ## Search by date
 
@@ -75,11 +77,11 @@ _Note: identifying and tagging the state is not yet implemented for all records_
 
 <http://api.dp.la/v1/items?spatial.coordinates=42.3,-71> (within 20 miles, the default)
 
-<http://api.dp.la/v1/items?spatial.coordinates=42.3,-71&spatial.distance=100mi> (within 100 miles)
+<http://api.dp.la/v1/items?spatial.coordinates=42.3,-71&spatial.distance=100mi> (within 100 miles, 'mi' or 'km' units required)
 
 ## Sorting and paging
 
-The default page size is 10 records. 
+The default page size is 10 records. Some fields are currently un-sortable and will return a HTTP 500. This is a known issue and will be fixed after the Appfest.
 
 ### Retrieve more records in a single request
 <http://api.dp.la/v1/items?spatial.coordinates=42.3,-71&page_size=25>
@@ -119,6 +121,7 @@ The response is in [JSON-LD](http://json-ld.org/) format. The following fields m
 
 * title
 * description
+* subject
 * creator
 * type
 * publisher
@@ -129,12 +132,13 @@ The response is in [JSON-LD](http://json-ld.org/) format. The following fields m
 * spatial
 * temporal
 * source
+* isPartOf
             
 ### JSONP
 
 Add a 'callback' parameter to receive the results wrapped in a function
 
-<http://api.dp.la/v1/items?title=fruit&callback=myfunc>
+<http://api.dp.la/v1/items?title=fruit&callback=myFunc>
 
 
 ### Sample Record
