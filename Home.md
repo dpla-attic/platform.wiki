@@ -14,13 +14,33 @@ The Search API provides read-only access to metadata records in the DPLA reposit
 
 <http://api.dp.la/v1/items?q=fruit>
 
-## Search a specific field 
+## Boolean and wildcard search
+
+### boolean "AND" 
+
+<http://api.dp.la/v1/items?q=fruit+AND+banana>
+
+### "*" wildcard
+
+<http://api.dp.la/v1/items?q=*anana>
+
+## Search a specific field with "AND" boolean
+
+<http://api.dp.la/v1/items?description=perplexed+AND+description:Hennepin>
+
+_For field-specific boolean queries, you'll need to prefix each subsequent term with the field name. This is awkward and definitely on our list to fix._
+
+## Search a specific field or fields
 
 ### All items that contain "fruit" in the title:
 
 <http://api.dp.la/v1/items?title=fruit>
 
-Fields available for text search are:
+### All items that contain "fruit" in the title and "basket" in the description:
+
+<http://api.dp.la/v1/items?title=fruit&description=basket>
+
+### Fields available for text search are:
 
 * title
 * description
@@ -117,7 +137,7 @@ _Not yet implemented_
 
 ## The Basics
 
-The response is in [JSON-LD](http://json-ld.org/) format. The following fields may be populated:
+### The response is in [JSON-LD](http://json-ld.org/) format. The following fields may be populated:
 
 * title
 * description
