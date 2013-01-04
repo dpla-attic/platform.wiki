@@ -115,8 +115,7 @@ _Note: There's no limit on this (yet), so please be nice_
 
 ## Sort results 
 
-The default sort order is ascending.
-Not all fields can be sorted on. Attempts to sort on an un-sortable field will return the standard error structure. TODO: Document which ones can be.
+The default sort order is ascending. Not all fields can be sorted on. Attempts to sort on an un-sortable field will return the standard error structure. TODO: Document which ones can be.
 
 ### Sort by creation date
 <http://api.dp.la/v1/items?q=fruit&sort_by=created>
@@ -144,8 +143,23 @@ Sorting by geo_distance requires a coordinate value in the sort_by_pin parameter
 
 ## Facets
 
-Facets can be requested on their own or as part of a search query. 
+Facets can be requested on their own or as part of a search query. Facets requested on their own will be global facets. Facets requested as part of a search query will be constrained to the results of that search query. 
 
+### Basic facets
+
+<http://api.dp.la/v1/items?facets=type,format> (comma separated field names)
+
+### Date facets
+
+<http://api.dp.la/v1/items?facets=created>
+
+### Date facets with buckets
+
+Facets on a date field can be grouped by the following logical buckets: year, quarter, month, week, day. Returned facets are formatted to the appropriate level of accuracy.
+
+<http://api.dp.la/v1/items?facets=created.year>
+
+### Geo facets with buckets
 ### 
  
 # Response Format
