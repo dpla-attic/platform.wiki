@@ -83,13 +83,11 @@ The location of the item the metadata record is about is maintained in the 'spat
                                                                            
 ### Items in the city of Cambridge (more specific spatial search)
 
-_Note: identifying and tagging the state is not yet implemented_
-
 <http://api.dp.la/v1/items?spatial.city=Cambridge>
 
 ### Items in the state of Massachusetts
 
-_Note: identifying and tagging the state is not yet implemented for all records_
+_Note: spatial.state and spatial.iso3166-2 data is not yet available_
 
 <http://api.dp.la/v1/items?spatial.state=Massachusetts> (using the full name)
 
@@ -106,12 +104,15 @@ _Note: identifying and tagging the state is not yet implemented for all records_
 The default page size is 10 records. 
 
 ### Retrieve more records in a single request
-<http://api.dp.la/v1/items?spatial.coordinates=42.3,-71&page_size=25>
+<http://api.dp.la/v1/items?q=town&page_size=25>
 
 _Note: There's no limit on this (yet), so please be nice_
 
 ### Retrieve next page of results
-<http://api.dp.la/v1/items?spatial.coordinates=42.3,-71&page_size=25&page=2>
+<http://api.dp.la/v1/items?q=town&page=2>
+
+### Retrieve next page of results with custom page size
+<http://api.dp.la/v1/items?q=town&page_size=25&page=2>
 
 ## Sort results 
 
@@ -129,7 +130,7 @@ The default sort order is ascending. Not all fields can be sorted on. Attempts t
 ### Sort by geo_distance from a given coordinate
 <http://api.dp.la/v1/items?sort_by=spatial.coordinates&sort_by_pin=41.3,-71>
 
-Sorting by geo_distance requires a coordinate value in the sort_by_pin parameter. The sort_by_pin parameter defines the point from which all search results will have their distances computed and sorted by. It's format is the same format used when querying for a specific value in the spatial.coordinates field. The sort_order parameter behaves the same way for geo_distance sorts as it does when sorting on any other type of field.
+Sorting by geo_distance requires a coordinate value in an additional sort_by_pin parameter. The sort_by_pin parameter defines the point from which all search results will have their distances computed and sorted. Its format is the same format used when querying for a specific value in the spatial.coordinates field. The sort_order parameter behaves the same way for geo_distance sorts as it does when sorting on any other type of field.
 
 ## Fetch individual items
 
@@ -160,8 +161,22 @@ Facets on a date field can be grouped by the following logical buckets: year, qu
 <http://api.dp.la/v1/items?facets=created.year>
 
 ### Geo facets with buckets
-### 
- 
+
+Facets on a geo_point field require additional parameter information in a unique format:
+
+<http://api.dp.la/v1/items?facets=spatial.coordinates:42.3:-71:20mi>
+
+* spatial.coordinates - the geo_point field you want to facet on
+* 42.3 - the pin latitude 
+* -71 - the pin longitude
+* 20 - the facet range size. Optional. Default is 50.
+* mi - the facet range units. Optional. Default is "mi". Valid values are "mi" or "km". You can also specify the range units while omitting the range size in order to use the default range size but with your choice of range units. (See below.)
+
+Example URLS showing valid uses of default values:
+* <http://api.dp.la/v1/items?facets=spatial.coordinates:42.3:-71> (default range size, default range units)
+* <http://api.dp.la/v1/items?facets=spatial.coordinates:42.3:-71:20> (specific range size, default range units)
+* <http://api.dp.la/v1/items?facets=spatial.coordinates:42.3:-71:km> (default range size, specific range units)
+
 # Response Format
 
 ## The Basics
