@@ -144,11 +144,23 @@ Sorting by geo_distance requires a coordinate value in an additional sort_by_pin
 
 ## Facets
 
-Facets can be requested on their own or as part of a search query. Facets requested on their own will be global facets. Facets requested as part of a search query will be constrained to the results of that search query. 
+Facets can be requested on their own or as part of a search query. Facets requested on their own will be global facets. Facets requested as part of a search query will be constrained to the results of that search query. Facet requests are auto-expanded to include facet-able **sub-fields**, where applicable. A facet's "type" is dictated by a given field's type within the DPLA schema. (Basic facets are almost always "string" type fields that are not tokenized.) Not all fields are facetable. 
 
 ### Basic facets
 
-<http://api.dp.la/v1/items?facets=type,format> (comma separated field names)
+<http://api.dp.la/v1/items?facets=format> (facets for a single field)
+
+<http://api.dp.la/v1/items?facets=format,language.name> (facets for a multiple fields, specified as comma separated list of field names)
+
+### Auto-expanded facets example
+
+A request for facets on a field that contains sub-fields are **always** be expanded to include all that field's facet-able sub-fields. If a field has no facet-able sub-fields, that request will return an error. If a field has a mix of facet-able and non-facet-able sub-fields, only the facet-able sub-fields will be used, and no error will be returned. Examples: 
+
+<http://api.dp.la/v1/items?facets=subject> (request facets for a single field with a mix of facet-able and non-facet-able sub-fields)
+
+That will be transparently auto-expanded into this equivalent query: 
+
+<http://api.dp.la/v1/items?facets=subject.@id,subject.name>
 
 ### Date facets
 
@@ -160,7 +172,7 @@ Facets on a date field can be grouped by the following logical buckets: year, qu
 
 <http://api.dp.la/v1/items?facets=created.year>
 
-### Geo facets with buckets
+### Geo facets with ranges
 
 Facets on a geo_point field require additional parameter information in a unique format:
 
@@ -176,6 +188,10 @@ Example URLS showing valid uses of default values:
 * <http://api.dp.la/v1/items?facets=spatial.coordinates:42.3:-71> (default range size, default range units)
 * <http://api.dp.la/v1/items?facets=spatial.coordinates:42.3:-71:20> (specific range size, default range units)
 * <http://api.dp.la/v1/items?facets=spatial.coordinates:42.3:-71:km> (default range size, specific range units)
+
+Note that this format still allows requesting multiple facets in a single request. E.g: 
+
+<http://api.dp.la/v1/items?facets=spatial.coordinates:42.3:-71:20mi,created,format>
 
 # Response Format
 
