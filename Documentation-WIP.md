@@ -93,7 +93,7 @@ _Note: spatial.state and spatial.iso3166-2 data is not yet available_
 
 <http://api.dp.la/v1/items?spatial.iso3166-2=US-MA> (using ISO3166-2)
 
-### Items near a location
+### Items near a coordinate location
 
 <http://api.dp.la/v1/items?spatial.coordinates=42.3,-71> (within 20 miles, the default)
 
@@ -152,7 +152,7 @@ Facets can be requested on their own or as part of a search query. Facets reques
 
 <http://api.dp.la/v1/items?facets=format,language.name> (facets for a multiple fields, specified as comma separated list of field names)
 
-### Auto-expanded facets example
+### Auto-expanded facets
 
 A request for facets on a field that contains sub-fields are **always** be expanded to include all that field's facet-able sub-fields. If a field has no facet-able sub-fields, that request will return an error. If a field has a mix of facet-able and non-facet-able sub-fields, only the facet-able sub-fields will be used, and no error will be returned. Examples: 
 
@@ -164,6 +164,8 @@ That will be transparently auto-expanded into this equivalent query:
 
 ### Date facets
 
+Date facets are returned in YYYY-MM-DD format. Date facets with a bucket specified will be formatted differently.
+
 <http://api.dp.la/v1/items?facets=created>
 
 ### Date facets with buckets
@@ -174,12 +176,12 @@ Facets on a date field can be grouped by the following logical buckets: year, qu
 
 ### Geo facets with ranges
 
-Facets on a geo_point field require additional parameter information in a unique format:
+Facets on a geo_point field require additional information in a unique format. The additional information is used to define the point from which all distances are computed. We call that the "pin." There is also an option range parameter (to define the size of the facet) with an optional units parameter. The API will take your range parameter (if provided) or the default one and generate 10 facet buckets for it.
 
 <http://api.dp.la/v1/items?facets=spatial.coordinates:42.3:-71:20mi>
 
 * spatial.coordinates - the geo_point field you want to facet on
-* 42.3 - the pin latitude 
+* 42.3 - the ping latitude
 * -71 - the pin longitude
 * 20 - the facet range size. Optional. Default is 50.
 * mi - the facet range units. Optional. Default is "mi". Valid values are "mi" or "km". You can also specify the range units while omitting the range size in order to use the default range size but with your choice of range units. (See below.)
@@ -189,7 +191,7 @@ Example URLS showing valid uses of default values:
 * <http://api.dp.la/v1/items?facets=spatial.coordinates:42.3:-71:20> (specific range size, default range units)
 * <http://api.dp.la/v1/items?facets=spatial.coordinates:42.3:-71:km> (default range size, specific range units)
 
-Note that this format still allows requesting multiple facets in a single request. E.g: 
+Note that this format still allows requesting multiple facets in a comma-separated list. E.g: 
 
 <http://api.dp.la/v1/items?facets=spatial.coordinates:42.3:-71:20mi,created,format>
 
@@ -320,7 +322,13 @@ Add a 'callback' parameter to receive the results wrapped in a function
       "limit" : "10",
       "docs" : [
         { .... },
-        { .... }.
+        { .... },
+        ....
+        { .... }
+       ],
+      "facets" : [
+        { .... },
+        { .... },
         ....
         { .... }
        ]
