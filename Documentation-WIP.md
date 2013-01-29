@@ -16,31 +16,31 @@ The Search API provides read-only access to metadata records in the DPLA reposit
 
 ### All items that contain "fruit" in any field:
 
-<http://api.dp.la/v1/items?q=fruit>
+<http://integration2.qa.dp.la/api/v1/items?q=fruit>
 
 ## Boolean and wildcard search
 
 ### boolean "AND" 
 
-<http://api.dp.la/v1/items?q=fruit+AND+banana>
+<http://integration2.qa.dp.la/api/v1/items?q=fruit+AND+banana>
 
 ### "*" wildcard
 
-<http://api.dp.la/v1/items?q=*anana>
+<http://integration2.qa.dp.la/api/v1/items?q=*anana>
 
 ## Search a specific field with "AND" boolean
 
-<http://api.dp.la/v1/items?description=perplexed+AND+Hennepin>
+<http://integration2.qa.dp.la/api/v1/items?description=perplexed+AND+Hennepin>
 
 ## Search a specific field or fields
 
 ### All items that contain "fruit" in the title:
 
-<http://api.dp.la/v1/items?title=fruit>
+<http://integration2.qa.dp.la/api/v1/items?title=fruit>
 
 ### All items that contain "fruit" in the title and "basket" in the description:
 
-<http://api.dp.la/v1/items?title=fruit&description=basket>
+<http://integration2.qa.dp.la/api/v1/items?title=fruit&description=basket>
 
 ### Fields available for text search are:
 
@@ -63,15 +63,15 @@ The Search API provides read-only access to metadata records in the DPLA reposit
 
 ### Items about something before 1900:
 
-<http://api.dp.la/v1/items?temporal.before=1900>
+<http://integration2.qa.dp.la/api/v1/items?temporal.before=1900>
  
 ### Items about something after 1980:
 
-<http://api.dp.la/v1/items?temporal.after=1980>
+<http://integration2.qa.dp.la/api/v1/items?temporal.after=1980>
  
 ### Items about something in November of 1963
 
-<http://api.dp.la/v1/items?temporal.after=1963-11-01&temporal.before=1963-11-30>
+<http://integration2.qa.dp.la/api/v1/items?temporal.after=1963-11-01&temporal.before=1963-11-30>
 
 ## Search by location
 
@@ -79,56 +79,56 @@ The location of the item the metadata record is about is maintained in the 'spat
 
 ### Items where the string "Cambridge" is part of the location
 
-<http://api.dp.la/v1/items?spatial=Cambridge>
+<http://integration2.qa.dp.la/api/v1/items?spatial=Cambridge>
                                                                            
 ### Items in the city of Cambridge (more specific spatial search)
 
-<http://api.dp.la/v1/items?spatial.city=Cambridge>
+<http://integration2.qa.dp.la/api/v1/items?spatial.city=Cambridge>
 
 ### Items in the state of Massachusetts
 
 _Note: spatial.state and spatial.iso3166-2 data is not yet available_
 
-<http://api.dp.la/v1/items?spatial.state=Massachusetts> (using the full name)
+<http://integration2.qa.dp.la/api/v1/items?spatial.state=Massachusetts> (using the full name)
 
-<http://api.dp.la/v1/items?spatial.iso3166-2=US-MA> (using ISO3166-2)
+<http://integration2.qa.dp.la/api/v1/items?spatial.iso3166-2=US-MA> (using ISO3166-2)
 
 ### Items near a coordinate location
 
-<http://api.dp.la/v1/items?spatial.coordinates=42.3,-71> (within 20 miles, the default)
+<http://integration2.qa.dp.la/api/v1/items?spatial.coordinates=42.3,-71> (within 20 miles, the default)
 
-<http://api.dp.la/v1/items?spatial.coordinates=42.3,-71&spatial.distance=100mi> (within 100 miles, 'mi' or 'km' units required)
+<http://integration2.qa.dp.la/api/v1/items?spatial.coordinates=42.3,-71&spatial.distance=100mi> (within 100 miles, 'mi' or 'km' units required)
 
 ## Paginate results
 
 The default page size is 10 records. 
 
 ### Retrieve more records in a single request
-<http://api.dp.la/v1/items?q=town&page_size=25>
+<http://integration2.qa.dp.la/api/v1/items?q=town&page_size=25>
 
 _Note: There's no limit on this (yet), so please be nice_
 
 ### Retrieve next page of results
-<http://api.dp.la/v1/items?q=town&page=2>
+<http://integration2.qa.dp.la/api/v1/items?q=town&page=2>
 
 ### Retrieve next page of results with custom page size
-<http://api.dp.la/v1/items?q=town&page_size=25&page=2>
+<http://integration2.qa.dp.la/api/v1/items?q=town&page_size=25&page=2>
 
 ## Sort results 
 
 The default sort order is ascending. Not all fields can be sorted on. Attempts to sort on an un-sortable field will return the standard error structure. TODO: Document which ones can be.
 
 ### Sort by creation date
-<http://api.dp.la/v1/items?q=fruit&sort_by=created>
+<http://integration2.qa.dp.la/api/v1/items?q=fruit&sort_by=created>
 
 ### Sort by creation date ascending (which is the default anyways)
-<http://api.dp.la/v1/items?q=fruit&sort_by=created&sort_order=asc>
+<http://integration2.qa.dp.la/api/v1/items?q=fruit&sort_by=created&sort_order=asc>
 
 ### Sort by creation date descending
-<http://api.dp.la/v1/items?q=fruit&sort_by=created&sort_order=desc>
+<http://integration2.qa.dp.la/api/v1/items?q=fruit&sort_by=created&sort_order=desc>
 
 ### Sort by geo_distance from a given coordinate
-<http://api.dp.la/v1/items?sort_by=spatial.coordinates&sort_by_pin=41.3,-71>
+<http://integration2.qa.dp.la/api/v1/items?sort_by=spatial.coordinates&sort_by_pin=41.3,-71>
 
 Sorting by geo_distance requires a coordinate value in an additional sort_by_pin parameter. The sort_by_pin parameter defines the point from which all search results will have their distances computed and sorted. Its format is the same format used when querying for a specific value in the spatial.coordinates field. The sort_order parameter behaves the same way for geo_distance sorts as it does when sorting on any other type of field.
 
@@ -136,11 +136,11 @@ Sorting by geo_distance requires a coordinate value in an additional sort_by_pin
 
 ### Retrieve an item by ID
 
-<http://api.dp.la/v1/items/a4e2346032cae75b0832abe064c14bcb>
+<http://integration2.qa.dp.la/api/v1/items/a4e2346032cae75b0832abe064c14bcb>
 
 ### Retrieve multiple items by ID
 
-<http://api.dp.la/v1/items/a4e2346032cae75b0832abe0644e9b26,a4e2346032cae75b0832abe064c14bcb> (comma separated IDs)
+<http://integration2.qa.dp.la/api/v1/items/a4e2346032cae75b0832abe0644e9b26,a4e2346032cae75b0832abe064c14bcb> (comma separated IDs)
 
 ## Facets
 
@@ -148,37 +148,37 @@ Facets can be requested on their own or as part of a search query. Facets reques
 
 ### Basic facets
 
-<http://api.dp.la/v1/items?facets=format> (facets for a single field)
+<http://integration2.qa.dp.la/api/v1/items?facets=format> (facets for a single field)
 
-<http://api.dp.la/v1/items?facets=format,language.name> (facets for a multiple fields, specified as comma separated list of field names)
+<http://integration2.qa.dp.la/api/v1/items?facets=format,language.name> (facets for a multiple fields, specified as comma separated list of field names)
 
 ### Auto-expanded facets
 
 A request for facets on a field that contains sub-fields are **always** be expanded to include all that field's facet-able sub-fields. If a field has no facet-able sub-fields, that request will return an error. If a field has a mix of facet-able and non-facet-able sub-fields, only the facet-able sub-fields will be used, and no error will be returned. Examples: 
 
-<http://api.dp.la/v1/items?facets=subject> (request facets for a single field with a mix of facet-able and non-facet-able sub-fields)
+<http://integration2.qa.dp.la/api/v1/items?facets=subject> (request facets for a single field with a mix of facet-able and non-facet-able sub-fields)
 
 That will be transparently auto-expanded into this equivalent query: 
 
-<http://api.dp.la/v1/items?facets=subject.@id,subject.name>
+<http://integration2.qa.dp.la/api/v1/items?facets=subject.@id,subject.name>
 
 ### Date facets
 
 Date facets are returned in YYYY-MM-DD format. Date facets with a bucket specified will be formatted differently.
 
-<http://api.dp.la/v1/items?facets=created>
+<http://integration2.qa.dp.la/api/v1/items?facets=created>
 
 ### Date facets with buckets
 
 Facets on a date field can be grouped by the following logical buckets: year, quarter, month, week, day. Returned facets are formatted to the appropriate level of accuracy.
 
-<http://api.dp.la/v1/items?facets=created.year>
+<http://integration2.qa.dp.la/api/v1/items?facets=created.year>
 
 ### Geo facets with ranges
 
 Facets on a geo_point field require additional information in a unique format. The additional information is used to define the point from which all distances are computed. We call that the "pin." There is also an option range parameter (to define the size of the facet) with an optional units parameter. The API will take your range parameter (if provided) or the default one and generate 10 facet buckets for it.
 
-<http://api.dp.la/v1/items?facets=spatial.coordinates:42.3:-71:20mi>
+<http://integration2.qa.dp.la/api/v1/items?facets=spatial.coordinates:42.3:-71:20mi>
 
 * spatial.coordinates - the geo_point field you want to facet on
 * 42.3 - the ping latitude
@@ -187,13 +187,13 @@ Facets on a geo_point field require additional information in a unique format. T
 * mi - the facet range units. Optional. Default is "mi". Valid values are "mi" or "km". You can also specify the range units while omitting the range size in order to use the default range size but with your choice of range units. (See below.)
 
 Example URLS showing valid uses of default values:
-* <http://api.dp.la/v1/items?facets=spatial.coordinates:42.3:-71> (default range size, default range units)
-* <http://api.dp.la/v1/items?facets=spatial.coordinates:42.3:-71:20> (specific range size, default range units)
-* <http://api.dp.la/v1/items?facets=spatial.coordinates:42.3:-71:km> (default range size, specific range units)
+* <http://integration2.qa.dp.la/api/v1/items?facets=spatial.coordinates:42.3:-71> (default range size, default range units)
+* <http://integration2.qa.dp.la/api/v1/items?facets=spatial.coordinates:42.3:-71:20> (specific range size, default range units)
+* <http://integration2.qa.dp.la/api/v1/items?facets=spatial.coordinates:42.3:-71:km> (default range size, specific range units)
 
 Note that this format still allows requesting multiple facets in a comma-separated list. E.g: 
 
-<http://api.dp.la/v1/items?facets=spatial.coordinates:42.3:-71:20mi,created,format>
+<http://integration2.qa.dp.la/api/v1/items?facets=spatial.coordinates:42.3:-71:20mi,created,format>
 
 # Response Format
 
@@ -220,7 +220,7 @@ Note that this format still allows requesting multiple facets in a comma-separat
 
 Add a 'callback' parameter to receive the results wrapped in a function
 
-<http://api.dp.la/v1/items?title=fruit&callback=myFunc>
+<http://integration2.qa.dp.la/api/v1/items?title=fruit&callback=myFunc>
 
 
 ### Sample Record
