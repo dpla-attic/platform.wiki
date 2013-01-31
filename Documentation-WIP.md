@@ -69,7 +69,7 @@ The Search API provides read-only access to metadata records in the DPLA reposit
 
 <http://integration2.qa.dp.la/api/v1/items?temporal.after=1980>
  
-### Items about something in November of 1963
+### Items about something in November of 1963 (aka "between" two dates)
 
 <http://integration2.qa.dp.la/api/v1/items?temporal.after=1963-11-01&temporal.before=1963-11-30>
 
@@ -118,14 +118,14 @@ _Note: There's no limit on this (yet), so please be nice_
 
 The default sort order is ascending. Not all fields can be sorted on. Attempts to sort on an un-sortable field will return the standard error structure. TODO: Document which ones can be.
 
-### Sort by creation date
-<http://integration2.qa.dp.la/api/v1/items?q=fruit&sort_by=created>
+### Sort by create.start date
+<http://integration2.qa.dp.la/api/v1/items?q=fruit&sort_by=created.start>
 
-### Sort by creation date ascending (which is the default anyways)
-<http://integration2.qa.dp.la/api/v1/items?q=fruit&sort_by=created&sort_order=asc>
+### Sort by create.start date ascending (which is the default anyways)
+<http://integration2.qa.dp.la/api/v1/items?q=fruit&sort_by=created.start&sort_order=asc>
 
-### Sort by creation date descending
-<http://integration2.qa.dp.la/api/v1/items?q=fruit&sort_by=created&sort_order=desc>
+### Sort by create.start date descending
+<http://integration2.qa.dp.la/api/v1/items?q=fruit&sort_by=created.start&sort_order=desc>
 
 ### Sort by geo_distance from a given coordinate
 <http://integration2.qa.dp.la/api/v1/items?sort_by=spatial.coordinates&sort_by_pin=41.3,-71>
@@ -158,7 +158,7 @@ A request for facets on a field that contains sub-fields are **always** be expan
 
 <http://integration2.qa.dp.la/api/v1/items?facets=subject> (request facets for a single field with a mix of facet-able and non-facet-able sub-fields)
 
-That will be transparently auto-expanded into this equivalent query: 
+That will be auto-expanded into this equivalent query: 
 
 <http://integration2.qa.dp.la/api/v1/items?facets=subject.@id,subject.name>
 
@@ -166,13 +166,13 @@ That will be transparently auto-expanded into this equivalent query:
 
 Date facets are returned in YYYY-MM-DD format. Date facets with a bucket specified will be formatted differently.
 
-<http://integration2.qa.dp.la/api/v1/items?facets=created>
+<http://integration2.qa.dp.la/api/v1/items?facets=created.start>
 
 ### Date facets with buckets
 
-Facets on a date field can be grouped by the following logical buckets: year, quarter, month, week, day. Returned facets are formatted to the appropriate level of accuracy.
+Facets on a date field can be grouped by the following logical buckets: year, month, week, day. Returned facets are formatted to the appropriate level of accuracy. The default format is "day". 
 
-<http://integration2.qa.dp.la/api/v1/items?facets=created.year>
+<http://integration2.qa.dp.la/api/v1/items?facets=created.start.year>
 
 ### Geo facets with ranges
 
