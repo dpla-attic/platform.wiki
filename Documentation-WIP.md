@@ -116,15 +116,21 @@ _Note: There's no limit on this (yet), so please be nice_
 
 ## Sort results 
 
-The default sort order is ascending. Not all fields can be sorted on. Attempts to sort on an un-sortable field will return the standard error structure. TODO: Document which ones can be.
+The default sort order is ascending. Most, but not all fields can be sorted on. Attempts to sort on an un-sortable field will return the standard error structure. TODO: Document which ones can be.
 
-### Sort by create.start date
+### Sort by title
+<http://integration2.qa.dp.la/api/v1/items?q=fruit&sort_by=title>
+
+### Sort by subject.name
+<http://integration2.qa.dp.la/api/v1/items?q=fruit&sort_by=subject.name>
+
+### Sort by created.start date
 <http://integration2.qa.dp.la/api/v1/items?q=fruit&sort_by=created.start>
 
-### Sort by create.start date ascending (which is the default anyways)
+### Sort by created.start date ascending (which is the default anyways)
 <http://integration2.qa.dp.la/api/v1/items?q=fruit&sort_by=created.start&sort_order=asc>
 
-### Sort by create.start date descending
+### Sort by created.start date descending
 <http://integration2.qa.dp.la/api/v1/items?q=fruit&sort_by=created.start&sort_order=desc>
 
 ### Sort by geo_distance from a given coordinate
