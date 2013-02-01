@@ -176,7 +176,7 @@ Date facets are returned in YYYY-MM-DD format. Date facets with a bucket specifi
 
 ### Date facets with buckets
 
-Facets on a date field can be grouped by the following logical buckets: year, month, week, day. Returned facets are formatted to the appropriate level of accuracy. The default format is "day". 
+Facets on a date field can be grouped by the following logical buckets: year, month, day. Returned facets are formatted to the appropriate level of accuracy. The default format is "day". 
 
 <http://integration2.qa.dp.la/api/v1/items?facets=created.start.year>
 
