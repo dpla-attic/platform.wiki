@@ -150,7 +150,7 @@ Sorting by geo_distance requires a coordinate value in an additional sort_by_pin
 
 ## Facets
 
-Facets can be requested on their own or as part of a search query. Facets requested on their own will be global facets. Facets requested as part of a search query will be constrained to the results of that search query. Facet requests are auto-expanded to include facet-able **sub-fields**, where applicable. A facet's "type" is dictated by a given field's type within the DPLA schema. (Basic facets are almost always "string" type fields that are not tokenized.) Not all fields are facetable. 
+Facets can be requested on their own or as part of a search query. Facets requested on their own will be global facets. Facets requested as part of a search query will be constrained to the results of that search query. A facet's "type" is dictated by a given field's type within the DPLA schema. (Basic facets are almost always "string" type fields that are not tokenized.) Not all fields are facetable. 
 
 ### Basic facets
 
@@ -200,6 +200,16 @@ Example URLS showing valid uses of default values:
 Note that this format still allows requesting multiple facets in a comma-separated list. E.g: 
 
 <http://integration2.qa.dp.la/api/v1/items?facets=spatial.coordinates:42.3:-71:20mi,created,format>
+
+### Facet limits
+
+There is a default limit of 50 facets returned per query. You can request more or less facets via the facet_size param. E.g: 
+
+<http://integration2.qa.dp.la/api/v1/items?facets=created.start.year&facet_size=3>
+
+### Facet sorting
+
+Facets are not currently sorted in a useful way by ElasticSearch. Issue #3406 is currently in-progress and will address this shortly.
 
 # Response Format
 
