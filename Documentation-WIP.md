@@ -101,7 +101,7 @@ _Note: spatial.state and spatial.iso3166-2 data is not yet available_
 
 ## Paginate results
 
-The default page size is 10 records. 
+The default page size is 10 records. You can set page_size=0 to just get facets, or the "total" field, etc.
 
 ### Retrieve more records in a single request
 <http://integration2.qa.dp.la/api/v1/items?q=town&page_size=25>
