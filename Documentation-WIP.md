@@ -150,13 +150,17 @@ Sorting by geo_distance requires a coordinate value in an additional sort_by_pin
 
 ## Facets
 
-Facets can be requested on their own or as part of a search query. Facets requested on their own will be global facets. Facets requested as part of a search query will be constrained to the results of that search query. A facet's "type" is dictated by a given field's type within the DPLA schema. (Basic facets are almost always "string" type fields that are not tokenized.) Not all fields are facetable. 
+Facets can be requested on their own or as part of a search query. Facets requested on their own will be global facets. Facets requested as part of a search query will be constrained to the results of that search query. A facet's "type" is dictated by a given field's type within the DPLA schema. (Basic facets are almost always "string" type fields that are not tokenized.) All non-geo-distance facets are sorted by their "count" field, descending. Not all fields in the schema are facetable. 
 
 ### Basic facets
 
 <http://integration2.qa.dp.la/api/v1/items?facets=format> (facets for a single field)
 
 <http://integration2.qa.dp.la/api/v1/items?facets=format,language.name> (facets for a multiple fields, specified as comma separated list of field names)
+
+### Retrieve only facets (no documents in results set)
+
+<http://integration2.qa.dp.la/api/v1/items?facets=created.start&page_size=0
 
 ### Auto-expanded facets
 
