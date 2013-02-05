@@ -187,7 +187,7 @@ Facets on a geo_point field require additional information in a unique format. T
 <http://integration2.qa.dp.la/api/v1/items?facets=spatial.coordinates:42.3:-71:20mi>
 
 * spatial.coordinates - the geo_point field you want to facet on
-* 42.3 - the ping latitude
+* 42.3 - the pin latitude
 * -71 - the pin longitude
 * 20 - the facet range size. Optional. Default is 50.
 * mi - the facet range units. Optional. Default is "mi". Valid values are "mi" or "km". You can also specify the range units while omitting the range size in order to use the default range size but with your choice of range units. (See below.)
