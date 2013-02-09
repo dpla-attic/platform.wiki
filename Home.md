@@ -1,7 +1,7 @@
 ***
 You are currently viewing the documentation for V1 of the API. 
 
-**[The Code4Lib API Documentation is available here](Code4Lib-API-Documentation)**
+**[Click here for the Code4Lib API Documentation](Code4Lib-API-Documentation)**
 
 ***
 
