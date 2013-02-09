@@ -1,7 +1,8 @@
 ***
-Documentation for version 1 of the API only. 
+You are currently viewing the documentation for V1 of the API. 
 
-**Code4lib hackathoners** - come back soon for updated documentation on the latest version
+**[The Code4Lib API Documentation is available here](Code4Lib-API-Documentation)**
+
 ***
 
 The Search API provides read-only access to metadata records in the DPLA repository.
