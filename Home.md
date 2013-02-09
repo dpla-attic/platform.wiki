@@ -1,7 +1,7 @@
 ***
 You are currently viewing the documentation for V1 of the API. 
 
-**[Click here for the Code4Lib API Documentation](Code4Lib-API-Documentation)**
+**[Click here for the Code4Lib API Documentation](https://github.com/dpla/platform/wiki/Code4Lib-API-Documentation)**
 
 ***
 
@@ -272,4 +272,3 @@ Add a 'callback' parameter to receive the results wrapped in a function
         { .... }
        ]
     }
-
