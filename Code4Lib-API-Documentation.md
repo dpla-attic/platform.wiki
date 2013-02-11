@@ -59,19 +59,19 @@ The Search API provides read-only access to metadata records in the DPLA reposit
 
 ## Search by date
 
-* temporal - A date or date range corresponding to what the metadata record is about. For example, a journal entry from May 1, 1863, or a photograph taken sometime between 1920 and 1925.
+* date - A date or date range corresponding to creation date of the item metadata record is about. For example, a journal entry from May 1, 1863, or a photograph taken sometime between 1920 and 1925.
 
-### Items about something before 1900:
+### Items from before 1900:
 
-<http://api.dp.la/dev/items?aggregatedCHO.temporal.before=1900>
+<http://api.dp.la/dev/items?aggregatedCHO.date.before=1900>
  
-### Items about something after 1980:
+### Items from after 1980:
 
-<http://api.dp.la/dev/items?aggregatedCHO.temporal.after=1980>
+<http://api.dp.la/dev/items?aggregatedCHO.date.after=1980>
  
-### Items about something in November of 1963 (aka "between" two dates)
+### Items from November of 1963 (aka "between" two dates)
 
-<http://api.dp.la/dev/items?aggregatedCHO.temporal.after=1963-11-01&aggregatedCHO.temporal.before=1963-11-30>
+<http://api.dp.la/dev/items?aggregatedCHO.date.after=1963-11-01&aggregatedCHO.date.before=1963-11-30>
 
 ## Search by location
 
