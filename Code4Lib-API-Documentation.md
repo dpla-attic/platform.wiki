@@ -138,6 +138,12 @@ The default sort order is ascending. Most, but not all fields can be sorted on. 
 
 Sorting by geo_distance requires a coordinate value in an additional sort_by_pin parameter. The sort_by_pin parameter defines the point from which all search results will have their distances computed and sorted. Its format is the same format used when querying for a specific value in the aggregatedCHO.spatial.coordinates field. The sort_order parameter behaves the same way for geo_distance sorts as it does when sorting on any other type of field.
 
+## Fetch individual fields
+
+### Request only the title and id fields 
+
+<http://api.dp.la/dev/items?q=town&fields=aggregatedCHO.title,id>
+
 ## Fetch individual items
 
 ### Retrieve an item by its 'id' value
@@ -434,4 +440,3 @@ Add a 'callback' parameter to receive the results wrapped in a function
         { .... }
        ]
     }
-
