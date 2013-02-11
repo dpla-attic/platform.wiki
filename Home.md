@@ -161,6 +161,8 @@ _Not yet implemented_
 * source
 * isPartOf
             
+The full schema definition is here : https://docs.google.com/document/d/1rDQZz6A_Bf4h2vbhXCUo0zJXc9TzTSEiK6DfhmJdEog/edit (note that some fields in this schema have different names than in the API - the API will eventually reflect this schema)
+
 ### JSONP
 
 Add a 'callback' parameter to receive the results wrapped in a function
