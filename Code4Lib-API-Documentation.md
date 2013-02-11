@@ -279,140 +279,140 @@ Add a 'callback' parameter to receive the results wrapped in a function
 
 ### Sample Record
 
-{
-   "id": "ecbcaeaaf85e7f7cced0723f13499f6a"
-   "@id": "http://dp.la/api/items/ecbcaeaaf85e7f7cced0723f13499f6a",
-   "@context": {
-       "begin": {
-           "@id": "dpla:dateRangeStart",
-           "@type": "xsd:date"
-       },
-       "@vocab": "http://purl.org/dc/terms/",
-       "hasView": "edm:hasView",
-       "name": "xsd:string",
-       "object": "edm:object",
-       "aggregatedCHO": "edm:aggregatedCHO",
-       "dpla": "http://dp.la/terms/",
-       "collection": "dpla:aggregation",
-       "edm": "http://www.europeana.eu/schemas/edm/",
-       "state": "dpla:state",
-       "aggregatedDigitalResource": "dpla:aggregatedDigitalResource",
-       "coordinates": "dpla:coordinates",
-       "isShownAt": "edm:isShownAt",
-       "provider": "edm:provider",
-       "stateLocatedIn": "dpla:stateLocatedIn",
-       "end": {
-           "@id": "dpla:dateRangeEnd",
-           "@type": "xsd:date"
-       },
-       "dataProvider": "edm:dataProvider",
-       "originalRecord": "dpla:originalRecord",
-       "LCSH": "http://id.loc.gov/authorities/subjects"
-   },
-   "dataProvider": "Published by Office of Athletic Publicity, Clemson University Item is located in Clemson University Libraries Special Collections, Strom Thurmond Institute Building",
-   "admin": {
-       "object_status": "pending"
-   },
-   "originalRecord": {
-       "publisher": [
-           "Special Collections, Clemson University Libraries",
-           "Clemson University Libraries"
-       ],
-       "handle": [
-           "cfb029",
-           "http://repository.clemson.edu/u?/cfb,1001"
-       ],
-       "description": "Official souvenir program of the Clemson -Presbyterian game held September 20, 1952 at Memorial Stadium; 35 cents",
-       "language": "English",
-       "format": [
-           "image/jpeg",
-           "Images"
-       ],
-       "type": "Still Image",
-       "rights": "Contact Special Collections for copyright information",
-       "contributor": "Lon Keller (illustrator)",
-       "label": "Football program. Clemson - Presbyterian, September 20, 1952, Memorial Stadium",
-       "source": "Published by Office of Athletic Publicity, Clemson University Item is located in Clemson University Libraries Special Collections, Strom Thurmond Institute Building",
-       "relation": "Publications of the Department of Athletics, Series 44, Special Collections, Clemson University Libraries, Clemson, S.C.",
-       "coverage": [
-           "Pickens County (S.C.) ; Laurens County (S.C.)",
-           "Upstate"
-       ],
-       "date": [
-           "1952-09-20",
-           "2008-11-18"
-       ],
-       "datestamp": "2009-10-30",
-       "title": "Football program. Clemson - Presbyterian, September 20, 1952, Memorial Stadium",
-       "creator": "Clemson University. Athletic Dept. From Athletic Department records, Series 40, Special Collections, Clemson University Libraries",
-       "id": "oai:repository.clemson.edu:cfb/1001",
-       "subject": "Clemson Agricultural College of South Carolina--Football--History; Presbyterian College; Football--South Carolina--Clemson; Souvenir programs"
-   },
-   "object": {
-       "format": "",
-       "@id": "http://repository.clemson.edu/cgi-bin/thumbnail.exe?CISOROOT=/cfb&CISOPTR=1001",
-       "rights": "Contact Special Collections for copyright information"
-   },
-   "aggregatedCHO": {
-       "publisher": [
-           "Special Collections, Clemson University Libraries",
-           "Clemson University Libraries"
-       ],
-       "rights": "Contact Special Collections for copyright information",
-       "description": "Official souvenir program of the Clemson -Presbyterian game held September 20, 1952 at Memorial Stadium; 35 cents",
-       "language": {
-           "name": "English"
-       },
-       "title": "Football program. Clemson - Presbyterian, September 20, 1952, Memorial Stadium",
-       "creator": "Clemson University. Athletic Dept. From Athletic Department records, Series 40, Special Collections, Clemson University Libraries",
-       "physicalmedium": "Images",
-       "date": {
-           "begin": "1952-09-20",
-           "end": "1952-09-20",
-           "displayDate": "1952-09-20"
-       },
-       "relation": "Publications of the Department of Athletics, Series 44, Special Collections, Clemson University Libraries, Clemson, S.C.",
-       "spatial": [
-           {
-               "name": "Pickens County (S.C.) ; Laurens County (S.C.)"
+    {
+       "id": "ecbcaeaaf85e7f7cced0723f13499f6a"
+       "@id": "http://dp.la/api/items/ecbcaeaaf85e7f7cced0723f13499f6a",
+       "@context": {
+           "begin": {
+               "@id": "dpla:dateRangeStart",
+               "@type": "xsd:date"
            },
-           {
-               "name": "Upstate"
-           }
-       ],
-       "contributor": "Lon Keller (illustrator)",
-       "type": "image",
-       "subject": [
-           {
-               "name": "Clemson Agricultural College of South Carolina--Football--History"
+           "@vocab": "http://purl.org/dc/terms/",
+           "hasView": "edm:hasView",
+           "name": "xsd:string",
+           "object": "edm:object",
+           "aggregatedCHO": "edm:aggregatedCHO",
+           "dpla": "http://dp.la/terms/",
+           "collection": "dpla:aggregation",
+           "edm": "http://www.europeana.eu/schemas/edm/",
+           "state": "dpla:state",
+           "aggregatedDigitalResource": "dpla:aggregatedDigitalResource",
+           "coordinates": "dpla:coordinates",
+           "isShownAt": "edm:isShownAt",
+           "provider": "edm:provider",
+           "stateLocatedIn": "dpla:stateLocatedIn",
+           "end": {
+               "@id": "dpla:dateRangeEnd",
+               "@type": "xsd:date"
            },
-           {
-               "name": "Presbyterian College"
+           "dataProvider": "edm:dataProvider",
+           "originalRecord": "dpla:originalRecord",
+           "LCSH": "http://id.loc.gov/authorities/subjects"
+       },
+       "dataProvider": "Published by Office of Athletic Publicity, Clemson University Item is located in Clemson University Libraries Special Collections, Strom Thurmond Institute Building",
+       "admin": {
+           "object_status": "pending"
+       },
+       "originalRecord": {
+           "publisher": [
+               "Special Collections, Clemson University Libraries",
+               "Clemson University Libraries"
+           ],
+           "handle": [
+               "cfb029",
+               "http://repository.clemson.edu/u?/cfb,1001"
+           ],
+           "description": "Official souvenir program of the Clemson -Presbyterian game held September 20, 1952 at Memorial Stadium; 35 cents",
+           "language": "English",
+           "format": [
+               "image/jpeg",
+               "Images"
+           ],
+           "type": "Still Image",
+           "rights": "Contact Special Collections for copyright information",
+           "contributor": "Lon Keller (illustrator)",
+           "label": "Football program. Clemson - Presbyterian, September 20, 1952, Memorial Stadium",
+           "source": "Published by Office of Athletic Publicity, Clemson University Item is located in Clemson University Libraries Special Collections, Strom Thurmond Institute Building",
+           "relation": "Publications of the Department of Athletics, Series 44, Special Collections, Clemson University Libraries, Clemson, S.C.",
+           "coverage": [
+               "Pickens County (S.C.) ; Laurens County (S.C.)",
+               "Upstate"
+           ],
+           "date": [
+               "1952-09-20",
+               "2008-11-18"
+           ],
+           "datestamp": "2009-10-30",
+           "title": "Football program. Clemson - Presbyterian, September 20, 1952, Memorial Stadium",
+           "creator": "Clemson University. Athletic Dept. From Athletic Department records, Series 40, Special Collections, Clemson University Libraries",
+           "id": "oai:repository.clemson.edu:cfb/1001",
+           "subject": "Clemson Agricultural College of South Carolina--Football--History; Presbyterian College; Football--South Carolina--Clemson; Souvenir programs"
+       },
+       "object": {
+           "format": "",
+           "@id": "http://repository.clemson.edu/cgi-bin/thumbnail.exe?CISOROOT=/cfb&CISOPTR=1001",
+           "rights": "Contact Special Collections for copyright information"
+       },
+       "aggregatedCHO": {
+           "publisher": [
+               "Special Collections, Clemson University Libraries",
+               "Clemson University Libraries"
+           ],
+           "rights": "Contact Special Collections for copyright information",
+           "description": "Official souvenir program of the Clemson -Presbyterian game held September 20, 1952 at Memorial Stadium; 35 cents",
+           "language": {
+               "name": "English"
            },
-           {
-               "name": "Football--South Carolina--Clemson"
+           "title": "Football program. Clemson - Presbyterian, September 20, 1952, Memorial Stadium",
+           "creator": "Clemson University. Athletic Dept. From Athletic Department records, Series 40, Special Collections, Clemson University Libraries",
+           "physicalmedium": "Images",
+           "date": {
+               "begin": "1952-09-20",
+               "end": "1952-09-20",
+               "displayDate": "1952-09-20"
            },
-           {
-               "name": "Souvenir programs"
-           }
-       ]
-   },
-   "ingestDate": "2013-02-06T20:07:32.165986",
-   "collection": {
-       "@id": "http://dp.la/api/collections/clemson--cfb",
-       "name": "Clemson University Football Program Covers"
-   },
-   "provider": {
-       "@id": "http://dp.la/api/contributor/scdl-clemson",
-       "name": "South Carolina Digital Library - Clemson"
-   },
-   "isShownAt": {
-       "format": "image/jpeg",
-       "@id": "http://repository.clemson.edu/u?/cfb,1001",
-       "rights": "Contact Special Collections for copyright information"
-   },
-   "ingestType": "item"
-}
+           "relation": "Publications of the Department of Athletics, Series 44, Special Collections, Clemson University Libraries, Clemson, S.C.",
+           "spatial": [
+               {
+                   "name": "Pickens County (S.C.) ; Laurens County (S.C.)"
+               },
+               {
+                   "name": "Upstate"
+               }
+           ],
+           "contributor": "Lon Keller (illustrator)",
+           "type": "image",
+           "subject": [
+               {
+                   "name": "Clemson Agricultural College of South Carolina--Football--History"
+               },
+               {
+                   "name": "Presbyterian College"
+               },
+               {
+                   "name": "Football--South Carolina--Clemson"
+               },
+               {
+                   "name": "Souvenir programs"
+               }
+           ]
+       },
+       "ingestDate": "2013-02-06T20:07:32.165986",
+       "collection": {
+           "@id": "http://dp.la/api/collections/clemson--cfb",
+           "name": "Clemson University Football Program Covers"
+       },
+       "provider": {
+           "@id": "http://dp.la/api/contributor/scdl-clemson",
+           "name": "South Carolina Digital Library - Clemson"
+       },
+       "isShownAt": {
+           "format": "image/jpeg",
+           "@id": "http://repository.clemson.edu/u?/cfb,1001",
+           "rights": "Contact Special Collections for copyright information"
+       },
+       "ingestType": "item"
+    }
 
 ### A list of records
 
