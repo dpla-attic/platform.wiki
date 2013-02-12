@@ -174,15 +174,29 @@ That will be auto-expanded into this equivalent query:
 
 ### Date facets
 
-Date facets are returned in YYYY-MM-DD format. Date facets with a bucket specified will be formatted differently.
+By default, date facets are returned in YYYY-MM-DD format. Date facets with a bucket specified will be formatted differently.
 
 <http://integration2.qa.dp.la/api/v1/items?facets=created.start>
 
 ### Date facets with buckets
 
-Facets on a date field can be grouped by the following logical buckets: year, month, day. Returned facets are formatted to the appropriate level of accuracy. The default format is "day". 
+Facets on a date field can be grouped by the following logical buckets: **century, decade**, year, month, day. Returned facets are formatted to the appropriate level of accuracy. The default date facet bucket is "day". Remember that the default facet size is 50, so you may prefer to request more facets with the facet_size param if you are using smaller facet sizes
 
-<http://integration2.qa.dp.la/api/v1/items?facets=created.start.year>
+Example links (with optional page_size=0 for clarity):
+
+<http://integration2.qa.dp.la/api/v1/items?page_size=0&facets=created.start.century>
+
+<http://integration2.qa.dp.la/api/v1/items?page_size=0&facets=created.start.decade>
+
+<http://integration2.qa.dp.la/api/v1/items?page_size=0&facets=created.start.year>
+
+<http://integration2.qa.dp.la/api/v1/items?page_size=0&facets=created.start.month>
+
+<http://integration2.qa.dp.la/api/v1/items?page_size=0&facets=created.start.day>
+
+### Special note about decade and century date facets
+
+Decade and century date facets are built differently than other date facets. They begin at 0 and increase up to 2100 in their respective increment sizes (100 years and 10 years, respectively.) As with the other date facet types, they are sorted by count, descending. Facet values with zero hits are not returned.
 
 ### Geo facets with ranges
 
