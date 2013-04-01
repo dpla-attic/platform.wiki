@@ -1,5 +1,5 @@
 ***
-Documentation for 'develop' branch only. The API functionality described in this document will almost certainly change.
+This documentation describes the DPLA API functionality currently deployed in the staging/production environment that is not yet released to the public.
 ***
 
 The Search API provides read-only access to metadata records in the DPLA repository.
@@ -9,6 +9,17 @@ The Search API provides read-only access to metadata records in the DPLA reposit
 * You can run queries to search for items from the metadata repository
 * All results are returned as [JSON-LD](http://json-ld.org/).
 
+# API access
+
+All API search and fetch requests must include an API access key parameter named 'api_key' containing a valid API key. Example:
+
+http://api.dp.la/v2/items?api_key=YOUR_API_KEY
+
+## Requesting an API access key
+
+To request an API access key, simply make a HTTP **POST** request that includes your email address. Your API access key will be emailed to you. Example:
+
+curl -v -XPOST  http://api.dp.la/v2/api_key/you@your_email.com
 
 # Sample Queries
 
@@ -16,137 +27,139 @@ The Search API provides read-only access to metadata records in the DPLA reposit
 
 ### All items that contain "fruit" in any field:
 
-<http://integration2.qa.dp.la/api/v1/items?q=fruit>
+<http://api.dp.la/v2/items?q=fruit>
 
 ## Boolean and wildcard search
 
 ### boolean "AND" 
 
-<http://integration2.qa.dp.la/api/v1/items?q=fruit+AND+banana>
+<http://api.dp.la/v2/items?q=fruit+AND+banana>
 
 ### "*" wildcard
 
-<http://integration2.qa.dp.la/api/v1/items?q=*anana>
+<http://api.dp.la/v2/items?q=*anana>
 
 ## Search a specific field with "AND" boolean
 
-<http://integration2.qa.dp.la/api/v1/items?description=perplexed+AND+Hennepin>
+<http://api.dp.la/v2/items?sourceResource.description=perplexed+AND+Hennepin>
 
 ## Search a specific field or fields
 
 ### All items that contain "fruit" in the title:
 
-<http://integration2.qa.dp.la/api/v1/items?title=fruit>
+<http://api.dp.la/v2/items?sourceResource.title=fruit>
 
 ### All items that contain "fruit" in the title and "basket" in the description:
 
-<http://integration2.qa.dp.la/api/v1/items?title=fruit&description=basket>
+<http://api.dp.la/v2/items?sourceResource.title=fruit&sourceResource.description=basket>
 
-### Fields available for text search are:
+### Fields available for text search are (UPDATE):
 
-* title
-* description
-* subject
-* dplaContributor
-* creator
-* type
-* publisher
-* format
-* rights
-* contributor
-* spatial
+* sourceResource.title
+* sourceResource.description
+* sourceResource.subject
+* sourceResource.creator
+* sourceResource.type
+* sourceResource.publisher
+* sourceResource.format
+* sourceResource.rights
+* sourceResource.contributor
+* sourceResource.spatial
 * isPartOf
+* provider
 
 ## Search by date
 
-* temporal - A date or date range corresponding to what the metadata record is about. For example, a journal entry from May 1, 1863, or a photograph taken sometime between 1920 and 1925.
+* date - A date or date range corresponding to creation date of the item metadata record is about. For example, a journal entry from May 1, 1863, or a photograph taken sometime between 1920 and 1925.
 
-### Items about something before 1900:
+### Items from before 1900:
 
-<http://integration2.qa.dp.la/api/v1/items?temporal.before=1900>
+<http://api.dp.la/v2/items?sourceResource.date.before=1900>
  
-### Items about something after 1980:
+### Items from after 1980:
 
-<http://integration2.qa.dp.la/api/v1/items?temporal.after=1980>
+<http://api.dp.la/v2/items?sourceResource.date.after=1980>
  
-### Items about something in November of 1963 (aka "between" two dates)
+### Items from November of 1963 (aka "between" two dates)
 
-<http://integration2.qa.dp.la/api/v1/items?temporal.after=1963-11-01&temporal.before=1963-11-30>
+<http://api.dp.la/v2/items?sourceResource.date.after=1963-11-01&sourceResource.date.before=1963-11-30>
 
-## Search by location
+## Search by location (UPDATE)
 
-The location of the item the metadata record is about is maintained in the 'spatial' field
+The location of the item the metadata record is about is maintained in the 'sourceResource.spatial' field
 
 ### Items where the string "Cambridge" is part of the location
 
-<http://integration2.qa.dp.la/api/v1/items?spatial=Cambridge>
+<http://api.dp.la/v2/items?sourceResource.spatial=Cambridge>
                                                                            
-### Items in the city of Cambridge (more specific spatial search)
+### Items in the city of Cambridge (more specific sourceResource.spatial search)
 
-<http://integration2.qa.dp.la/api/v1/items?spatial.city=Cambridge>
+<http://api.dp.la/v2/items?sourceResource.spatial.city=Cambridge>
 
 ### Items in the state of Massachusetts
 
-_Note: spatial.state and spatial.iso3166-2 data is not yet available_
+_Note: sourceResource.spatial.state and sourceResource.spatial.iso3166-2 data is not yet available_
 
-<http://integration2.qa.dp.la/api/v1/items?spatial.state=Massachusetts> (using the full name)
+<http://api.dp.la/v2/items?sourceResource.spatial.state=Massachusetts> (using the full name)
 
-<http://integration2.qa.dp.la/api/v1/items?spatial.iso3166-2=US-MA> (using ISO3166-2)
+<http://api.dp.la/v2/items?sourceResource.spatial.iso3166-2=US-MA> (using ISO3166-2)
 
 ### Items near a coordinate location
 
-<http://integration2.qa.dp.la/api/v1/items?spatial.coordinates=42.3,-71> (within 20 miles, the default)
+<http://api.dp.la/v2/items?sourceResource.spatial.coordinates=42.3,-71> (within 20 miles, the default)
 
-<http://integration2.qa.dp.la/api/v1/items?spatial.coordinates=42.3,-71&spatial.distance=100mi> (within 100 miles, 'mi' or 'km' units required)
+<http://api.dp.la/v2/items?sourceResource.spatial.coordinates=42.3,-71&sourceResource.spatial.distance=100mi> (within 100 miles, 'mi' or 'km' units required)
 
 ## Paginate results
 
-The default page size is 10 records. You can set page_size=0 to just get facets, or the "total" field, etc.
+The default page size is 10 records. The maximum page size is 100 records. You can set page_size=0 to just get facets, or the "total" field, etc.
 
 ### Retrieve more records in a single request
-<http://integration2.qa.dp.la/api/v1/items?q=town&page_size=25>
+<http://api.dp.la/v2/items?q=town&page_size=25>
 
-_Note: There's no limit on this (yet), so please be nice_
-
-### Retrieve next page of results
-<http://integration2.qa.dp.la/api/v1/items?q=town&page=2>
-
-### Retrieve next page of results with custom page size
-<http://integration2.qa.dp.la/api/v1/items?q=town&page_size=25&page=2>
+### Retrieve more records in a single request, but page 2
+Retrieve next page of results with custom page size
+<http://api.dp.la/v2/items?q=town&page_size=25&page=2>
 
 ## Sort results 
 
-The default sort order is ascending. Most, but not all fields can be sorted on. Attempts to sort on an un-sortable field will return the standard error structure. TODO: Document which ones can be.
+The default sort order is ascending. Most, but not all fields can be sorted on. Attempts to sort on an un-sortable field will return the standard error structure with a HTTP 400 status code.
 
 ### Sort by title
-<http://integration2.qa.dp.la/api/v1/items?q=fruit&sort_by=title>
+<http://api.dp.la/v2/items?q=fruit&sort_by=sourceResource.title>
 
 ### Sort by subject.name
-<http://integration2.qa.dp.la/api/v1/items?q=fruit&sort_by=subject.name>
+<http://api.dp.la/v2/items?q=fruit&sort_by=sourceResource.subject.name>
 
-### Sort by created.start date
-<http://integration2.qa.dp.la/api/v1/items?q=fruit&sort_by=created.start>
+### Sort by date.begin date
+<http://api.dp.la/v2/items?q=fruit&sort_by=sourceResource.date.begin>
 
-### Sort by created.start date ascending (which is the default anyways)
-<http://integration2.qa.dp.la/api/v1/items?q=fruit&sort_by=created.start&sort_order=asc>
+### Sort by date.begin date ascending (which again, is the default)
+<http://api.dp.la/v2/items?q=fruit&sort_by=sourceResource.date.begin&sort_order=asc>
 
-### Sort by created.start date descending
-<http://integration2.qa.dp.la/api/v1/items?q=fruit&sort_by=created.start&sort_order=desc>
+### Sort by date.begin date descending
+<http://api.dp.la/v2/items?q=fruit&sort_by=sourceResource.date.begin&sort_order=desc>
 
 ### Sort by geo_distance from a given coordinate
-<http://integration2.qa.dp.la/api/v1/items?sort_by=spatial.coordinates&sort_by_pin=41.3,-71>
+<http://api.dp.la/v2/items?sort_by=sourceResource.spatial.coordinates&sort_by_pin=41.3,-71>
 
-Sorting by geo_distance requires a coordinate value in an additional sort_by_pin parameter. The sort_by_pin parameter defines the point from which all search results will have their distances computed and sorted. Its format is the same format used when querying for a specific value in the spatial.coordinates field. The sort_order parameter behaves the same way for geo_distance sorts as it does when sorting on any other type of field.
+Sorting by geo_distance requires a coordinate value in an additional sort_by_pin parameter. The sort_by_pin parameter defines the point from which all search results will have their distances computed and sorted. Its format is the same format used when querying for a specific value in the sourceResource.spatial.coordinates field. The sort_order parameter behaves the same way for geo_distance sorts as it does when sorting on any other type of field.
+
+## Fetch individual fields
+
+### Request only the title and id fields 
+
+<http://api.dp.la/v2/items?q=town&fields=sourceResource.title,id>
 
 ## Fetch individual items
 
-### Retrieve an item by ID
+### Retrieve an item by its 'id' value
 
-<http://integration2.qa.dp.la/api/v1/items/a4e2346032cae75b0832abe064c14bcb>
+<http://api.dp.la/v2/items/a4e2346032cae75b0832abe064c14bcb>
 
-### Retrieve multiple items by ID
+### Retrieve multiple items by their 'id' values
 
-<http://integration2.qa.dp.la/api/v1/items/a4e2346032cae75b0832abe0644e9b26,a4e2346032cae75b0832abe064c14bcb> (comma separated IDs)
+<http://api.dp.la/v2/items/a4e2346032cae75b0832abe0644e9b26,a4e2346032cae75b0832abe064c14bcb> (comma separated IDs)
 
 ## Facets
 
@@ -154,80 +167,67 @@ Facets can be requested on their own or as part of a search query. Facets reques
 
 ### Basic facets
 
-<http://integration2.qa.dp.la/api/v1/items?facets=format> (facets for a single field)
+<http://api.dp.la/v2/items?facets=sourceResource.spatial.name> (facets for a single field)
 
-<http://integration2.qa.dp.la/api/v1/items?facets=format,language.name> (facets for a multiple fields, specified as comma separated list of field names)
+<http://api.dp.la/v2/items?facets=sourceResource.spatial.name,sourceResource.language.name> (facets for a multiple fields, specified as comma separated list of field names)
 
-### Retrieve only facets (no documents in results set)
+### Retrieve facets **only** (no documents in results set)
 
-<http://integration2.qa.dp.la/api/v1/items?facets=created.start&page_size=0
+<http://api.dp.la/v2/items?facets=sourceResource.date.begin&page_size=0
 
 ### Auto-expanded facets
 
-A request for facets on a field that contains sub-fields are **always** be expanded to include all that field's facet-able sub-fields. If a field has no facet-able sub-fields, that request will return an error. If a field has a mix of facet-able and non-facet-able sub-fields, only the facet-able sub-fields will be used, and no error will be returned. Examples: 
+A request for facets on a field that contains sub-fields are **always** be expanded to include all that field's facet-able sub-fields. If a field has no facet-able sub-fields, that request will return an error. If a field has a mix of facet-able and non-facet-able sub-fields, only the facet-able sub-fields will be used, and no error will be returned. For maximum performance, only request the facets you want. I.e. Don't request facets on the sourceResource.spatial field when you only want the facets on the sourceResource.subject.city field. Examples: 
 
-<http://integration2.qa.dp.la/api/v1/items?facets=subject> (request facets for a single field with a mix of facet-able and non-facet-able sub-fields)
+<http://api.dp.la/v2/items?facets=sourceResource.subject> (request facets for a single field with a mix of facet-able and non-facet-able sub-fields)
 
 That will be auto-expanded into this equivalent query: 
 
-<http://integration2.qa.dp.la/api/v1/items?facets=subject.@id,subject.name>
+<http://api.dp.la/v2/items?facets=sourceResource.subject.@id,sourceResource.subject.name>
 
 ### Date facets
 
-By default, date facets are returned in YYYY-MM-DD format. Date facets with a bucket specified will be formatted differently.
+Date facets are returned in YYYY-MM-DD format by default.
 
-<http://integration2.qa.dp.la/api/v1/items?facets=created.start>
+<http://api.dp.la/v2/items?facets=sourceResource.date.begin>
 
 ### Date facets with buckets
 
-Facets on a date field can be grouped by the following logical buckets: **century, decade**, year, month, day. Returned facets are formatted to the appropriate level of accuracy. The default date facet bucket is "day". Remember that the default facet size is 50, so you may prefer to request more facets with the facet_size param if you are using smaller facet sizes
+Facets on a date field can be grouped by the following logical buckets: century, decade, year, month, day. Returned facets are formatted to the appropriate level of accuracy. The default format is "day". 
 
-Example links (with optional page_size=0 for clarity):
+<http://api.dp.la/v2/items?facets=sourceResource.date.begin.year>
 
-<http://integration2.qa.dp.la/api/v1/items?page_size=0&facets=created.start.century>
+### Geo-distance facets with ranges
 
-<http://integration2.qa.dp.la/api/v1/items?page_size=0&facets=created.start.decade>
+Facets on a geo_point field (e.g. sourceResource.spatial.coordinates) require additional data in the query parameter. The additional information is used to define the point from which all distances are computed. We call that the "pin." There is also an option range parameter (to define the size of the facet) with an optional units parameter. The API will take your range parameter (or the default) and generate 10 facet buckets for it.
 
-<http://integration2.qa.dp.la/api/v1/items?page_size=0&facets=created.start.year>
+<http://api.dp.la/v2/items?facets=sourceResource.spatial.coordinates:42.3:-71:20mi>
 
-<http://integration2.qa.dp.la/api/v1/items?page_size=0&facets=created.start.month>
-
-<http://integration2.qa.dp.la/api/v1/items?page_size=0&facets=created.start.day>
-
-### Special note about decade and century date facets
-
-Decade and century date facets are built differently than other date facets. They begin at 0 and increase up to 2100 in their respective increment sizes (100 years and 10 years, respectively.) As with the other date facet types, they are sorted by count, descending. Facet values with zero hits are not returned.
-
-### Geo facets with ranges
-
-Facets on a geo_point field require additional information in a unique format. The additional information is used to define the point from which all distances are computed. We call that the "pin." There is also an option range parameter (to define the size of the facet) with an optional units parameter. The API will take your range parameter (if provided) or the default one and generate 10 facet buckets for it.
-
-<http://integration2.qa.dp.la/api/v1/items?facets=spatial.coordinates:42.3:-71:20mi>
-
-* spatial.coordinates - the geo_point field you want to facet on
+* sourceResource.spatial.coordinates - the geo_point field you want to facet on
 * 42.3 - the pin latitude
 * -71 - the pin longitude
 * 20 - the facet range size. Optional. Default is 50.
 * mi - the facet range units. Optional. Default is "mi". Valid values are "mi" or "km". You can also specify the range units while omitting the range size in order to use the default range size but with your choice of range units. (See below.)
 
 Example URLS showing valid uses of default values:
-* <http://integration2.qa.dp.la/api/v1/items?facets=spatial.coordinates:42.3:-71> (default range size, default range units)
-* <http://integration2.qa.dp.la/api/v1/items?facets=spatial.coordinates:42.3:-71:20> (specific range size, default range units)
-* <http://integration2.qa.dp.la/api/v1/items?facets=spatial.coordinates:42.3:-71:km> (default range size, specific range units)
+* <http://api.dp.la/v2/items?facets=sourceResource.spatial.coordinates:42.3:-71> (default range size, default range units)
+* <http://api.dp.la/v2/items?facets=sourceResource.spatial.coordinates:42.3:-71:20> (specific range size, default range units)
+* <http://api.dp.la/v2/items?facets=sourceResource.spatial.coordinates:42.3:-71:km> (default range size, specific range units)
+* <http://api.dp.la/v2/items?facets=sourceResource.spatial.coordinates:42.3:-71:20km> (specific range size, specific range units)
 
 Note that this format still allows requesting multiple facets in a comma-separated list. E.g: 
 
-<http://integration2.qa.dp.la/api/v1/items?facets=spatial.coordinates:42.3:-71:20mi,created,format>
+<http://api.dp.la/v2/items?facets=sourceResource.spatial.coordinates:42.3:-71:20mi,sourceResource.spatial.state>
 
 ### Facet limits
 
-There is a default limit of 50 facets returned per query. You can request more or less facets via the facet_size param. E.g: 
+There is a default limit of 50 facets returned per query. You can request more or less facets via the facet_size param, up to the limit of 2000. E.g: 
 
-<http://integration2.qa.dp.la/api/v1/items?facets=created.start.year&facet_size=3>
+<http://api.dp.la/v2/items?facets=sourceResource.date.begin.year&facet_size=3>
 
 ### Facet sorting
 
-Facets are not currently sorted in a useful way by ElasticSearch. Issue #3406 is currently in-progress and will address this shortly.
+Terms and date facets are sorted by facet-count, descending. Geo-distance facets (on sourceResource.spatial.coordinates) are sorted by the distance from your sort_by_pin param's coordinates, ascending. We have plans to give the user control over this sort order.
 
 # Response Format
 
@@ -235,116 +235,197 @@ Facets are not currently sorted in a useful way by ElasticSearch. Issue #3406 is
 
 ### The response is in [JSON-LD](http://json-ld.org/) format. The following fields may be populated:
 
-* title
-* description
-* subject
-* creator
-* type
-* publisher
-* format
-* rights
-* contributor
-* created 
-* spatial
-* temporal
-* source
-* isPartOf
+* @id
+* id
+* sourceResource.contributor
+* sourceResource.creator
+* sourceResource.date.displayDate
+* sourceResource.date.begin
+* sourceResource.date.end
+* sourceResource.description
+* sourceResource.extent
+* sourceResource.language.name
+* sourceResource.language.iso639
+* sourceResource.physicalMedium
+* sourceResource.publisher
+* sourceResource.rights
+* sourceResource.relation
+* sourceResource.stateLocatedIn.name
+* sourceResource.stateLocatedIn.iso3166-2
+* sourceResource.spatial.name
+* sourceResource.spatial.country
+* sourceResource.spatial.region
+* sourceResource.spatial.county
+* sourceResource.spatial.state
+* sourceResource.spatial.city
+* sourceResource.spatial.iso3166-2
+* sourceResource.spatial.coordinates
+* sourceResource.spatial.distance
+* sourceResource.subject.@id
+* sourceResource.subject.@type
+* sourceResource.subject.name
+* sourceResource.temporal.begin
+* sourceResource.temporal.end
+* sourceResource.title
+* sourceResource.type
+* dataProvider
+* hasView.@id
+* hasView.format
+* hasView.rights
+* isPartOf.@id
+* isPartOf.name
+* isShownAt.@id
+* isShownAt.format
+* isShownAt.rights
+* object.@id
+* object.format
+* object.rights
+* provider.@id
+* provider.name
+
             
 ### JSONP
 
 Add a 'callback' parameter to receive the results wrapped in a function
 
-<http://integration2.qa.dp.la/api/v1/items?title=fruit&callback=myFunc>
+<http://api.dp.la/v2/items?title=fruit&callback=myFunc>
 
 
 ### Sample Record
 
     {
-      "@id": "http://dp.la/api/items/4ffda58b-ca22-48de-84b9-2564bea8955c",
-      "dplaContributor": {
-        "@id": "http://dp.la/api/contributor/bb0c4987-eca5-4eca-bdf6-46977585f68b",
-        "name": "South Carolina Digital Library"
-      },
-      "title": ["A.A. Neves to W.P. & J.P. Neves", "Neves family letter 3"],
-      "creator": "Neves, Alsey Albert",
-      "type": "Text",
-      "publisher": ["Private collection; images created by Greenville County Library System", "Clemson University Libraries"],
-      "format": ["image/jpeg", "Manuscripts"],
-      "description": "Manuscript letter signed A.A. Neves and addressed to W.P. and J.P. Neves ('Dear sons').  Dated September 5th, 1861.  In it, he describes events in Mush Creek, including farm and military activities and the death of an uncle.",
-      "rights": "This item is free from copyright and may be reproduced without prior consent.",
-      "contributor": "Original letter from the private collection of a Neves family descendant, who plans to donate it to the South Caroliniana Library of USC.",
-      "source": "http://repository.clemson.edu/u?/nev,10",
-      "created": {
-        "start" : "2012-08-13",
-        "end" : "2012-08-13"
-      },
-      "temporal": [{
-        "start" : "1861-09-05",
-        "end" : "1861-09-05"
-      }, {
-        "start" : "2012-03-19",
-        "end" : "2012-03-19"
-      }],
-      "spatial": [{
-        "name": "Greenville County (S.C.)",
-        "coordinates": "34.8833,-82.3667",
-        "state": "South Carolina",
-        "iso3166-2": "US-SC"
-      }, {
-        "name": "Upstate"
-      }],
-      "subject": [{
-        "name": "United States -- History -- Civil War, 1861-1865"
-      }, {
-        "name": "Confederate States of America. Army"
-      }, {
-        "name": "Neves family"
-      }, {
-        "name": "Greenville County (S.C.)"
-      }],
-      "isPartOf": {
-        "@id": "http://dp.la/api/collections/1e983df2-bb22-48a0-8deb-e13b7ae7e6c7",
-        "name": "Civil War-Era Letters of the Neves Family of Greenville County"
-      },
-      "dplaSourceRecord": {
-        "publisher": ["Private collection; images created by Greenville County Library System", "Clemson University Libraries"],
-        "handle": ["gcls_nvlt_03", "http://repository.clemson.edu/u?/nev,10"],
-        "description": "Manuscript letter signed A.A. Neves and addressed to W.P. and J.P. Neves ('Dear sons').  Dated September 5th, 1861.  In it, he describes events in Mush Creek, including farm and military activities and the death of an uncle.",
-        "language": "English",
-        "rights": "This item is free from copyright and may be reproduced without prior consent.",
-        "format": ["image/jpeg", "Manuscripts"],
-        "creator": "Neves, Alsey Albert",
-        "label": ["A.A. Neves to W.P. & J.P. Neves", "Neves family letter 3"],
-        "source": "Original letter from the private collection of a Neves family descendant, who plans to donate it to the South Caroliniana Library of USC.",
-        "datestamp": "2012-08-13",
-        "relation": "Neves Family Letters",
-        "coverage": ["Greenville County (S.C.)", "Upstate"],
-        "date": ["1861-09-05", "2012-03-19"],
-        "title": ["A.A. Neves to W.P. & J.P. Neves", "Neves family letter 3"],
-        "type": "Text",
-        "id": "oai:repository.clemson.edu:nev/10",
-        "subject": "United States -- History -- Civil War, 1861-1865; Confederate States of America. Army; Neves family; Greenville County (S.C.)"
-      },
-      "@context": {
-        "@vocab": "http://purl.org/dc/terms/",
-        "dpla": "http://dp.la/terms/",
-        "name": "xsd:string",
-        "dplaContributor": "dpla:contributor",
-        "dplaSourceRecord": "dpla:sourceRecord",
-        "coordinates": "dpla:coordinates",
-        "state": "dpla:state",                             
-        "start" : {
-          "@id" : "dpla:start",
-          "@type": "xsd:date"
-        },
-        "end" : {
-          "@id" : "dpla:end",
-          "@type": "xsd:date"
-        },
-        "iso3166-2": "dpla:iso3166-2",
-        "iso639": "dpla:iso639",
-        "LCSH": "http://id.loc.gov/authorities/subjects"
-      }
+       "id": "ecbcaeaaf85e7f7cced0723f13499f6a"
+       "@id": "http://dp.la/api/items/ecbcaeaaf85e7f7cced0723f13499f6a",
+       "@context": {
+           "begin": {
+               "@id": "dpla:dateRangeStart",
+               "@type": "xsd:date"
+           },
+           "@vocab": "http://purl.org/dc/terms/",
+           "hasView": "edm:hasView",
+           "name": "xsd:string",
+           "object": "edm:object",
+           "sourceResource": "edm:sourceResource",
+           "dpla": "http://dp.la/terms/",
+           "collection": "dpla:aggregation",
+           "edm": "http://www.europeana.eu/schemas/edm/",
+           "state": "dpla:state",
+           "aggregatedDigitalResource": "dpla:aggregatedDigitalResource",
+           "coordinates": "dpla:coordinates",
+           "isShownAt": "edm:isShownAt",
+           "provider": "edm:provider",
+           "stateLocatedIn": "dpla:stateLocatedIn",
+           "end": {
+               "@id": "dpla:dateRangeEnd",
+               "@type": "xsd:date"
+           },
+           "dataProvider": "edm:dataProvider",
+           "originalRecord": "dpla:originalRecord",
+           "LCSH": "http://id.loc.gov/authorities/subjects"
+       },
+       "dataProvider": "Published by Office of Athletic Publicity, Clemson University Item is located in Clemson University Libraries Special Collections, Strom Thurmond Institute Building",
+       "admin": {
+           "object_status": "pending"
+       },
+       "originalRecord": {
+           "publisher": [
+               "Special Collections, Clemson University Libraries",
+               "Clemson University Libraries"
+           ],
+           "handle": [
+               "cfb029",
+               "http://repository.clemson.edu/u?/cfb,1001"
+           ],
+           "description": "Official souvenir program of the Clemson -Presbyterian game held September 20, 1952 at Memorial Stadium; 35 cents",
+           "language": "English",
+           "format": [
+               "image/jpeg",
+               "Images"
+           ],
+           "type": "Still Image",
+           "rights": "Contact Special Collections for copyright information",
+           "contributor": "Lon Keller (illustrator)",
+           "label": "Football program. Clemson - Presbyterian, September 20, 1952, Memorial Stadium",
+           "source": "Published by Office of Athletic Publicity, Clemson University Item is located in Clemson University Libraries Special Collections, Strom Thurmond Institute Building",
+           "relation": "Publications of the Department of Athletics, Series 44, Special Collections, Clemson University Libraries, Clemson, S.C.",
+           "coverage": [
+               "Pickens County (S.C.) ; Laurens County (S.C.)",
+               "Upstate"
+           ],
+           "date": [
+               "1952-09-20",
+               "2008-11-18"
+           ],
+           "datestamp": "2009-10-30",
+           "title": "Football program. Clemson - Presbyterian, September 20, 1952, Memorial Stadium",
+           "creator": "Clemson University. Athletic Dept. From Athletic Department records, Series 40, Special Collections, Clemson University Libraries",
+           "id": "oai:repository.clemson.edu:cfb/1001",
+           "subject": "Clemson Agricultural College of South Carolina--Football--History; Presbyterian College; Football--South Carolina--Clemson; Souvenir programs"
+       },
+       "object": {
+           "format": "",
+           "@id": "http://repository.clemson.edu/cgi-bin/thumbnail.exe?CISOROOT=/cfb&CISOPTR=1001",
+           "rights": "Contact Special Collections for copyright information"
+       },
+       "sourceResource": {
+           "publisher": [
+               "Special Collections, Clemson University Libraries",
+               "Clemson University Libraries"
+           ],
+           "rights": "Contact Special Collections for copyright information",
+           "description": "Official souvenir program of the Clemson -Presbyterian game held September 20, 1952 at Memorial Stadium; 35 cents",
+           "language": {
+               "name": "English"
+           },
+           "title": "Football program. Clemson - Presbyterian, September 20, 1952, Memorial Stadium",
+           "creator": "Clemson University. Athletic Dept. From Athletic Department records, Series 40, Special Collections, Clemson University Libraries",
+           "physicalmedium": "Images",
+           "date": {
+               "begin": "1952-09-20",
+               "end": "1952-09-20",
+               "displayDate": "1952-09-20"
+           },
+           "relation": "Publications of the Department of Athletics, Series 44, Special Collections, Clemson University Libraries, Clemson, S.C.",
+           "spatial": [
+               {
+                   "name": "Pickens County (S.C.) ; Laurens County (S.C.)"
+               },
+               {
+                   "name": "Upstate"
+               }
+           ],
+           "contributor": "Lon Keller (illustrator)",
+           "type": "image",
+           "subject": [
+               {
+                   "name": "Clemson Agricultural College of South Carolina--Football--History"
+               },
+               {
+                   "name": "Presbyterian College"
+               },
+               {
+                   "name": "Football--South Carolina--Clemson"
+               },
+               {
+                   "name": "Souvenir programs"
+               }
+           ]
+       },
+       "ingestDate": "2013-02-06T20:07:32.165986",
+       "collection": {
+           "@id": "http://dp.la/api/collections/clemson--cfb",
+           "name": "Clemson University Football Program Covers"
+       },
+       "provider": {
+           "@id": "http://dp.la/api/contributor/scdl-clemson",
+           "name": "South Carolina Digital Library - Clemson"
+       },
+       "isShownAt": {
+           "format": "image/jpeg",
+           "@id": "http://repository.clemson.edu/u?/cfb,1001",
+           "rights": "Contact Special Collections for copyright information"
+       },
+       "ingestType": "item"
     }
 
 ### A list of records
@@ -367,4 +448,3 @@ Add a 'callback' parameter to receive the results wrapped in a function
         { .... }
        ]
     }
-
