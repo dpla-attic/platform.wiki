@@ -110,6 +110,12 @@ _Note: sourceResource.spatial.state and sourceResource.spatial.iso3166-2 data is
 
 <http://api.dp.la/v2/items?sourceResource.spatial.coordinates=42.3,-71&sourceResource.spatial.distance=100mi> (within 100 miles, 'mi' or 'km' units required)
 
+### Items inside a coordinate bounding box
+
+Add a second coordinate to the above coordinate search to search for items inside a bounding box. The first coordinate defines the upper left corner of the bounding box, and the second coordinate defines the lower right corner. Separate the two coordinates with a colon. 
+
+http://api.dp.la/v2/items?sourceResource.spatial.coordinates=42.93,-72.28:41.76,-70.48
+
 ## Paginate results
 
 The default page size is 10 records. The maximum page size is 100 records. You can set page_size=0 to just get facets, or the "total" field, etc.
