@@ -1,0 +1,276 @@
+***
+You are currently viewing the documentation for V1 of the API. 
+
+**[Click here for the Code4Lib API Documentation](https://github.com/dpla/platform/wiki/Code4Lib-API-Documentation)**
+
+***
+
+The Search API provides read-only access to metadata records in the DPLA repository.
+
+# The Basics
+
+* You can run queries to search for items from the metadata repository
+* All results are returned as [JSON-LD](http://json-ld.org/).
+
+
+# Sample Queries
+
+## A basic search 
+
+### All items that contain "fruit" in any field:
+
+<http://api.dp.la/v1/items?q=fruit>
+
+## Boolean and wildcard search
+
+### boolean "AND" 
+
+<http://api.dp.la/v1/items?q=fruit+AND+banana>
+
+### "*" wildcard
+
+<http://api.dp.la/v1/items?q=*anana>
+
+## Search a specific field with "AND" boolean
+
+<http://api.dp.la/v1/items?description=perplexed+AND+description:Hennepin>
+
+_For field-specific boolean queries, you'll need to prefix each subsequent term with the field name. This is awkward and definitely on our list to fix._
+
+## Search a specific field or fields
+
+### All items that contain "fruit" in the title:
+
+<http://api.dp.la/v1/items?title=fruit>
+
+### All items that contain "fruit" in the title and "basket" in the description:
+
+<http://api.dp.la/v1/items?title=fruit&description=basket>
+
+### Fields available for text search are:
+
+* title
+* description
+* subject
+* dplaContributor
+* creator
+* type
+* publisher
+* format
+* rights
+* contributor
+* spatial
+* isPartOf
+
+## Search by date
+
+* temporal - A date or date range corresponding to what the metadata record is about. For example, a journal entry from May 1, 1863, or a photograph taken sometime between 1920 and 1925.
+
+### Items about something before 1900:
+
+<http://api.dp.la/v1/items?temporal.before=1900>
+ 
+### Items about something after 1980:
+
+<http://api.dp.la/v1/items?temporal.after=1980>
+ 
+### Items about something in November of 1963
+
+<http://api.dp.la/v1/items?temporal.after=1963-11-01&temporal.before=1963-11-30>
+
+## Search by location
+
+The location of the item the metadata record is about is maintained in the 'spatial' field
+
+### Items where the string "Cambridge" is part of the location
+
+<http://api.dp.la/v1/items?spatial=Cambridge>
+                                                                           
+### Items in the city of Cambridge 
+
+_Note: identifying and tagging the state is not yet implemented_
+
+<http://api.dp.la/v1/items?spatial.city=Cambridge>
+
+### Items in the state of Massachusetts
+
+_Note: identifying and tagging the state is not yet implemented for all records_
+
+<http://api.dp.la/v1/items?spatial.state=Massachusetts> (using the full name)
+
+<http://api.dp.la/v1/items?spatial.iso3166-2=US-MA> (using ISO3166-2)
+
+### Items near a location
+
+<http://api.dp.la/v1/items?spatial.coordinates=42.3,-71> (within 20 miles, the default)
+
+<http://api.dp.la/v1/items?spatial.coordinates=42.3,-71&spatial.distance=100mi> (within 100 miles, 'mi' or 'km' units required)
+
+## Sorting and paging
+
+The default page size is 10 records. Some fields are currently un-sortable and will return a HTTP 500. This is a known issue and will be fixed after the Appfest.
+
+### Retrieve more records in a single request
+<http://api.dp.la/v1/items?spatial.coordinates=42.3,-71&page_size=25>
+
+_Note: There's no limit on this (yet), so please be nice_
+
+### Retrieve even more results
+<http://api.dp.la/v1/items?spatial.coordinates=42.3,-71&page_size=25&page=2>
+
+### Sort by creation date ascending
+<http://api.dp.la/v1/items?q=fruit&sort_by=created&sort_order=asc>
+
+### Sort by creation date descending
+<http://api.dp.la/v1/items?q=fruit&sort_by=created&sort_order=desc>
+
+## Get individual items
+
+_Note: At the moment, records from the repository will have both an `_id` field and an `@id` field. The `_id` field is used to retrieve individual items. The `@id` field is a (not-yet functioning) URI. (This is confusing, and will be fixed)_
+
+### Retrieve an item by ID
+
+<http://api.dp.la/v1/items/a4e2346032cae75b0832abe064c14bcb>
+
+### Retrieve multiple items by ID
+
+<http://api.dp.la/v1/items/a4e2346032cae75b0832abe0644e9b26,a4e2346032cae75b0832abe064c14bcb> (comma separated IDs)
+
+## Facets
+
+_Not yet implemented_
+ 
+# Response Format
+
+## The Basics
+
+### The response is in [JSON-LD](http://json-ld.org/) format. The following fields may be populated:
+
+* title
+* description
+* subject
+* creator
+* type
+* publisher
+* format
+* rights
+* contributor
+* created 
+* spatial
+* temporal
+* source
+* isPartOf
+            
+The full schema definition is here : https://docs.google.com/document/d/1rDQZz6A_Bf4h2vbhXCUo0zJXc9TzTSEiK6DfhmJdEog/edit (note that some fields in this schema have different names than in the API - the API will eventually reflect this schema)
+
+### JSONP
+
+Add a 'callback' parameter to receive the results wrapped in a function
+
+<http://api.dp.la/v1/items?title=fruit&callback=myFunc>
+
+
+### Sample Record
+
+    {
+      "@id": "http://dp.la/api/items/4ffda58b-ca22-48de-84b9-2564bea8955c",
+      "dplaContributor": {
+        "@id": "http://dp.la/api/contributor/bb0c4987-eca5-4eca-bdf6-46977585f68b",
+        "name": "South Carolina Digital Library"
+      },
+      "title": ["A.A. Neves to W.P. & J.P. Neves", "Neves family letter 3"],
+      "creator": "Neves, Alsey Albert",
+      "type": "Text",
+      "publisher": ["Private collection; images created by Greenville County Library System", "Clemson University Libraries"],
+      "format": ["image/jpeg", "Manuscripts"],
+      "description": "Manuscript letter signed A.A. Neves and addressed to W.P. and J.P. Neves ('Dear sons').  Dated September 5th, 1861.  In it, he describes events in Mush Creek, including farm and military activities and the death of an uncle.",
+      "rights": "This item is free from copyright and may be reproduced without prior consent.",
+      "contributor": "Original letter from the private collection of a Neves family descendant, who plans to donate it to the South Caroliniana Library of USC.",
+      "source": "http://repository.clemson.edu/u?/nev,10",
+      "created": {
+        "start" : "2012-08-13",
+        "end" : "2012-08-13"
+      },
+      "temporal": [{
+        "start" : "1861-09-05",
+        "end" : "1861-09-05"
+      }, {
+        "start" : "2012-03-19",
+        "end" : "2012-03-19"
+      }],
+      "spatial": [{
+        "name": "Greenville County (S.C.)",
+        "coordinates": "34.8833,-82.3667",
+        "state": "South Carolina",
+        "iso3166-2": "US-SC"
+      }, {
+        "name": "Upstate"
+      }],
+      "subject": [{
+        "name": "United States -- History -- Civil War, 1861-1865"
+      }, {
+        "name": "Confederate States of America. Army"
+      }, {
+        "name": "Neves family"
+      }, {
+        "name": "Greenville County (S.C.)"
+      }],
+      "isPartOf": {
+        "@id": "http://dp.la/api/collections/1e983df2-bb22-48a0-8deb-e13b7ae7e6c7",
+        "name": "Civil War-Era Letters of the Neves Family of Greenville County"
+      },
+      "dplaSourceRecord": {
+        "publisher": ["Private collection; images created by Greenville County Library System", "Clemson University Libraries"],
+        "handle": ["gcls_nvlt_03", "http://repository.clemson.edu/u?/nev,10"],
+        "description": "Manuscript letter signed A.A. Neves and addressed to W.P. and J.P. Neves ('Dear sons').  Dated September 5th, 1861.  In it, he describes events in Mush Creek, including farm and military activities and the death of an uncle.",
+        "language": "English",
+        "rights": "This item is free from copyright and may be reproduced without prior consent.",
+        "format": ["image/jpeg", "Manuscripts"],
+        "creator": "Neves, Alsey Albert",
+        "label": ["A.A. Neves to W.P. & J.P. Neves", "Neves family letter 3"],
+        "source": "Original letter from the private collection of a Neves family descendant, who plans to donate it to the South Caroliniana Library of USC.",
+        "datestamp": "2012-08-13",
+        "relation": "Neves Family Letters",
+        "coverage": ["Greenville County (S.C.)", "Upstate"],
+        "date": ["1861-09-05", "2012-03-19"],
+        "title": ["A.A. Neves to W.P. & J.P. Neves", "Neves family letter 3"],
+        "type": "Text",
+        "id": "oai:repository.clemson.edu:nev/10",
+        "subject": "United States -- History -- Civil War, 1861-1865; Confederate States of America. Army; Neves family; Greenville County (S.C.)"
+      },
+      "@context": {
+        "@vocab": "http://purl.org/dc/terms/",
+        "dpla": "http://dp.la/terms/",
+        "name": "xsd:string",
+        "dplaContributor": "dpla:contributor",
+        "dplaSourceRecord": "dpla:sourceRecord",
+        "coordinates": "dpla:coordinates",
+        "state": "dpla:state",                             
+        "start" : {
+          "@id" : "dpla:start",
+          "@type": "xsd:date"
+        },
+        "end" : {
+          "@id" : "dpla:end",
+          "@type": "xsd:date"
+        },
+        "iso3166-2": "dpla:iso3166-2",
+        "iso639": "dpla:iso639",
+        "LCSH": "http://id.loc.gov/authorities/subjects"
+      }
+    }
+
+### A list of records
+
+
+    {
+      "count" : "23423",
+      "start" : "0",
+      "limit" : "10",
+      "docs" : [
+        { .... },
+        { .... }.
+        ....
+        { .... }
+       ]
+    }
