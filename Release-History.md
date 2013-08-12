@@ -1,3 +1,9 @@
+## v2.1.5 - August 11, 2013
+
+* Improve canonical_sort to remove layered non-sort strings
+* Fix twitter-bootstrap-rails's breaking change from 2.2.6 to 2.2.7
+* Fix un-disable-able API keys bug when caching is turned on
+
 ## v2.1.4 - August 5, 2013
 
 * Tighten up canonical_sort analyzer and filter leading stop-words when sorting on sourceResource.title 
