@@ -1,3 +1,7 @@
+## v2.1.6 - August 20, 2013
+
+* Increase page_size limit to 500
+
 ## v2.1.5 - August 11, 2013
 
 * Improve canonical_sort to remove layered non-sort strings
