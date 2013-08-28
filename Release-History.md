@@ -1,3 +1,9 @@
+## v2.1.7 - August 28, 2013
+
+* Sort empty sourceResource.title fields last, ascending
+* Add sourceResource.specType to schema
+* Use script sort for dataProvider field
+
 ## v2.1.6 - August 20, 2013
 
 * Increase page_size limit to 500
