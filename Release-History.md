@@ -1,3 +1,12 @@
+## v2.1.8 - September 6, 2013
+
+* Re-work old repo status endpoint to /status/repository for easier monitoring
+* Add v1:river_velocity task
+* More data from v1:river_test (formally v1:test_river)
+* Add bin/get-api-status.rb script
+* Sort null values in date fields last
+* Make object and isShownAt not-facetable
+
 ## v2.1.7 - August 28, 2013
 
 * Sort empty sourceResource.title fields last, ascending
