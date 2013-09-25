@@ -1,3 +1,9 @@
+## v2.1.9 - September 25, 2013
+
+* Fix handling of multiple phrase searches in the same field
+* Implement v1:search_shard_status rake task
+* Fix BigCouch support for v1:river_test
+
 ## v2.1.8 - September 6, 2013
 
 * Re-work old repo status endpoint to /status/repository for easier monitoring
