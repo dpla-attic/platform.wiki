@@ -1,3 +1,9 @@
+## v2.1.10 - October 1, 2013
+
+* Fix API key creation error and improve api key rake tools
+* Fail-fast on one class of invalid date query rather than letting search cluster fail on it
+* Cache BadRequestSearchError queries because they will always fail
+
 ## v2.1.9 - September 25, 2013
 
 * Fix handling of multiple phrase searches in the same field
