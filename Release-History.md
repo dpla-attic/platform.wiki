@@ -1,3 +1,21 @@
+## v2.1.15 - May 29, 2014
+
+* #7289 Correct naming of `admin.validate_on_enrich` to `admin.valid_after_enrich` and add `admin.validation_message` to schema and platform
+* Fix minor error in JSON-LD item context mapping for sourceResource
+
+## v2.1.12 - May 23, 2014
+
+* #4187 Integrate JSON-LD @context into platform  (no API key required)
+* #6761 API error messages are not always returned as JSON
+* #7404 Boolean admin.validate_on_enrich property to item and collection
+schemas for Elasticsearch/platform
+* Rails updated to the latest 3.2.18 security update
+* Small speed improvement from more efficient config file handling
+* Add optional dpla.yml config options for documents_database, dashboard_database, api_auth_database
+* Add error handling to "running?" loop in compact-bigcouch.rb
+* Add view/database compaction options to bin/compact-bigcouch.rb
+* Improve robustness of river creation code under heavy load situations
+
 ## v2.1.10 - October 1, 2013
 
 * Fix API key creation error and improve api key rake tools
