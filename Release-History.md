@@ -1,3 +1,7 @@
+## v2.1.16 - July 03, 2014
+
+* #4776 Updated the repository module with a method to fetch from the bulk_download database's all_docs/by_contributor view, added a bulk_download module to parse the view results, added a utils controller with a method to fetch the parsed view, and dded an RSpec test for the bulk_download method
+
 ## v2.1.15 - May 29, 2014
 
 * #7289 Correct naming of `admin.validate_on_enrich` to `admin.valid_after_enrich` and add `admin.validation_message` to schema and platform
