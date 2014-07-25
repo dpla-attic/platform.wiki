@@ -1,3 +1,12 @@
+## v2.1.18 - July 25, 2014
+
+* #7591 MAPV3.1 changes
+* #7606 Redirect API root in PROD
+
+## v2.1.17 - July 22, 2014
+
+* #4776 Fetch and parse bulk downloads
+
 ## v2.1.16 - July 03, 2014
 
 * #4776 Updated the repository module with a method to fetch from the bulk_download database's all_docs/by_contributor view, added a bulk_download module to parse the view results, added a utils controller with a method to fetch the parsed view, and dded an RSpec test for the bulk_download method
