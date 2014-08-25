@@ -1,3 +1,8 @@
+## v2.1.19 - August 25, 2014
+
+* [#7596](https://issues.dp.la/issues/7596) Add facet and field search for `admin.contributingInstitution`, which is an aggregation of `dataProvider` and `intermediateProvider`
+* Add awesomeprint gem to assist with testing and development (test group only)
+
 ## v2.1.18 - July 25, 2014
 
 * #7591 MAPV3.1 changes
