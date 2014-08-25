@@ -1,4 +1,4 @@
-## v2.1.19 - August 25, 2014
+## [v2.1.19](https://github.com/dpla/platform/commit/135b00cea754f7e291fb6c5be825b060d26a0d8a) - August 25, 2014
 
 * [#7596](https://issues.dp.la/issues/7596) Add facet and field search for `admin.contributingInstitution`, which is an aggregation of `dataProvider` and `intermediateProvider`
 * Add awesomeprint gem to assist with testing and development (test group only)
