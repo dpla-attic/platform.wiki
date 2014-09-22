@@ -1,6 +1,6 @@
 ## v2.1.20 - September 22, 2014
 
-* Escape forward slash in API request (pull request [#25](https://github.com/dpla/platform/pull/25), task [#7695](https://issues.dp.la/issues/7695))
+* Escape forward slashes in API requests (pull request [#25](https://github.com/dpla/platform/pull/25), task [#7695](https://issues.dp.la/issues/7695))
 * Remove unimplemented HomeController (pull request [#22](https://github.com/dpla/platform/pull/22))
 * Add pryrails gem for debugging (test and development groups only) (pull request [#23](https://github.com/dpla/platform/pull/23))
 
