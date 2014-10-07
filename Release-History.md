@@ -1,3 +1,10 @@
+## v2.2.0 - October 7, 2014
+
+* Fetch up to 50 items-by-id per call (pull request [#26](https://github.com/dpla/platform/pull/26), task [#7691](https://issues.dp.la/issues/7691))
+* Sync QA reports with new aggregate views in the ingestion app (pull request [#24](https://github.com/dpla/platform/pull/24), tasks [#7542](https://issues.dp.la/issues/7542) and [#7622](https://issues.dp.la/issues/7622))
+
+This version of the platform app is **compatible with v33.0.0 or higher of the [ingestion app](https://github.com/dpla/ingestion)**.
+
 ## v2.1.20 - September 22, 2014
 
 * Escape forward slashes in API requests (pull request [#25](https://github.com/dpla/platform/pull/25), task [#7695](https://issues.dp.la/issues/7695))
