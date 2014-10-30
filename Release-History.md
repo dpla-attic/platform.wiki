@@ -1,3 +1,7 @@
+## v2.2.1 - October 30, 2014
+
+* Add [turnout](https://github.com/biola/turnout) to provide a simple "maintenance mode"
+
 ## v2.2.0 - October 7, 2014
 
 * Fetch up to 50 items-by-id per call (pull request [#26](https://github.com/dpla/platform/pull/26), task [#7691](https://issues.dp.la/issues/7691))
