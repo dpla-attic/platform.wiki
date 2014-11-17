@@ -1,3 +1,9 @@
+## v2.2.3 - November 13, 2014
+
+* Set field boosts to match PROD (fixes [#7742](https://issues.dp.la/issues/7742))
+* Apply `twitter-bootstrap-rails` security patch (see [here](http://blog.nvisium.com/2014/03/reflected-xss-vulnerability-in-twitter.html))
+* Update devise and rails
+
 ## v2.2.1 - October 30, 2014
 
 * Add [turnout](https://github.com/biola/turnout) to provide a simple "maintenance mode"
