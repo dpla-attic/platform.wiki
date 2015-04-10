@@ -1,3 +1,17 @@
+## v2.4.0 - April 10, 2015
+
+* Elasticsearch schema changes
+    * Use Elasticsearch `ignore_malformed` on begin/end for date fields
+    * ISO language code should be sourceResource.language.iso639_3 (fixes #7745)
+    * Change sourceResource.language.name to a multi_field (fixes #7745)
+
+
+## v2.3.0 - April 3, 2015
+
+* Use ElasticSearch for item "fetch"
+* Update to Rails 3.2.21 (fixes CVE-2014-7829)
+* Skip failing metacharacter scenario in Travis (refs #7676)
+
 ## v2.2.3 - November 13, 2014
 
 * Set field boosts to match PROD (fixes [#7742](https://issues.dp.la/issues/7742))
