@@ -1,3 +1,7 @@
+## v2.4.1 - April 21, 2015
+
+* Allow cross-origin requests (fixes [#4320](https://issues.dp.la/issues/4320))
+
 ## v2.4.0 - April 10, 2015
 
 * Elasticsearch schema changes
