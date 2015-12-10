@@ -1,3 +1,7 @@
+## v2.4.2 - December 10, 2015
+
+* Update gems with security issues (fixes [#8179](https://issues.dp.la/issues/8179))
+
 ## v2.4.1 - April 21, 2015
 
 * Allow cross-origin requests (fixes [#4320](https://issues.dp.la/issues/4320))
