@@ -1,3 +1,11 @@
+## v3.0.0 - January 28, 2016
+
+* Remove Contentqa engine
+* Pin rspec-rails and pg
+* Remove Gemfile.lock
+
+These changes reference https://issues.dp.la/issues/8261 and https://issues.dp.la/issues/8262.
+
 ## v2.4.2 - December 10, 2015
 
 * Update gems with security issues (fixes [#8179](https://issues.dp.la/issues/8179))
